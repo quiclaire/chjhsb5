@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>技藝競賽動力機械職群筆試</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #fff6f4 0%, #f5f3ff 48%, #f0fdf7 100%);
+      --card-bg: #ffffff;
+      --ink: #2b2640;
+      --ink-soft: #5c5675;
+      --border: #e9e4f5;
+
+      /* Macaron palette */
+      --lavender: #8b7cf6;
+      --lavender-dark: #6f5ee8;
+      --lavender-bg: #f1eeff;
+      --mint: #38b893;
+      --mint-dark: #259676;
+      --mint-bg: #e3faf2;
+      --peach: #f58a76;
+      --peach-dark: #e26d57;
+      --peach-bg: #fff0ec;
+      --butter: #e8a838;
+      --butter-bg: #fff8e1;
+      --sky: #5aa7e8;
+      --sky-bg: #e8f5ff;
+      --pink: #ec7ea8;
+      --pink-bg: #fff0f6;
+
+      /* Large readable base typography */
+      --fs-title: 2.15rem;
+      --fs-h2: 1.55rem;
+      --fs-question: 1.5rem;
+      --fs-option: 1.35rem;
+      --fs-body: 1.15rem;
+      --fs-small: 1rem;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow-soft: 0 12px 32px rgba(111, 94, 232, 0.09);
+      --shadow-card: 0 6px 20px rgba(43, 38, 64, 0.06);
+    }
+
+    body.font-xl {
+      --fs-title: 2.45rem;
+      --fs-h2: 1.75rem;
+      --fs-question: 1.78rem;
+      --fs-option: 1.58rem;
+      --fs-body: 1.3rem;
+      --fs-small: 1.12rem;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--bg-grad);
+      color: var(--ink);
+      font-size: var(--fs-body);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 18px 60px;
+    }
+
+    /* Top utility bar */
+    .top-utility {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .font-toggle-btn {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(43, 38, 64, 0.05);
+    }
+    .font-toggle-btn:hover {
+      border-color: var(--lavender);
+      background: var(--lavender-bg);
+    }
+
+    /* Hero header */
+    .hero-card {
+      background: linear-gradient(135deg, #efeaff 0%, #ffeef4 52%, #e6faf3 100%);
+      border: 2px solid #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 34px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 24px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #ffffff;
+      color: var(--lavender-dark);
+      font-weight: 800;
+      font-size: var(--fs-small);
+      padding: 6px 18px;
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(111, 94, 232, 0.12);
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      margin: 0 0 10px;
+      font-size: var(--fs-title);
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: 0.03em;
+      line-height: 1.3;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: var(--fs-body);
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    /* Section Card */
+    .card {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: var(--fs-h2);
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0 0 16px;
+    }
+
+    .section-tag {
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--sky-bg);
+      color: #2267a8;
+    }
+
+    /* Inputs */
+    .input-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-group label {
+      font-weight: 800;
+      font-size: var(--fs-body);
+      color: var(--ink);
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 1.25rem;
+      font-family: inherit;
+      font-weight: 600;
+      color: var(--ink);
+      background: #faf9ff;
+      border: 2.5px solid #dfd8f5;
+      border-radius: var(--radius-md);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .text-input:focus {
+      background: #ffffff;
+      border-color: var(--lavender);
+      box-shadow: 0 0 0 4px rgba(139, 124, 246, 0.18);
+    }
+
+    /* Macaron choice pill buttons */
+    .pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .choice-btn {
+      padding: 13px 22px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      font-family: inherit;
+      border-radius: var(--radius-md);
+      border: 2.5px solid #e3dcf5;
+      background: #faf9ff;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .choice-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--lavender);
+      background: var(--lavender-bg);
+    }
+
+    .choice-btn.active {
+      background: var(--lavender);
+      border-color: var(--lavender-dark);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(139, 124, 246, 0.32);
+    }
+
+    .choice-btn.range-all.active {
+      background: var(--mint);
+      border-color: var(--mint-dark);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(56, 184, 147, 0.32);
+    }
+
+    .choice-btn.count-btn.active {
+      background: var(--peach);
+      border-color: var(--peach-dark);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(245, 138, 118, 0.34);
+    }
+
+    .hint-box {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--butter-bg);
+      color: #7a5210;
+      font-size: var(--fs-small);
+      font-weight: 700;
+    }
+
+    /* Primary CTA */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 36px;
+      font-size: 1.35rem;
+      font-weight: 900;
+      font-family: inherit;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--lavender) 0%, var(--pink) 100%);
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(139, 124, 246, 0.32);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(139, 124, 246, 0.42);
+    }
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      font-family: inherit;
+      border: 2.5px solid #dcd4f5;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--lavender-bg);
+      border-color: var(--lavender);
+    }
+    .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-mint {
+      background: linear-gradient(135deg, #38b893 0%, #4ec9a6 100%);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 8px 20px rgba(56, 184, 147, 0.3);
+    }
+    .btn-mint:hover:not(:disabled) {
+      background: linear-gradient(135deg, #2ca682 0%, #3fb996 100%);
+      transform: translateY(-2px);
+    }
+
+    .btn-peach {
+      background: linear-gradient(135deg, #f58a76 0%, #f7a082 100%);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 8px 20px rgba(245, 138, 118, 0.32);
+    }
+    .btn-peach:hover:not(:disabled) {
+      background: linear-gradient(135deg, #e7745e 0%, #ef8e6e 100%);
+      transform: translateY(-2px);
+    }
+
+    .btn-sky {
+      background: linear-gradient(135deg, #5aa7e8 0%, #75b9f0 100%);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 8px 20px rgba(90, 167, 232, 0.3);
+    }
+    .btn-sky:hover:not(:disabled) {
+      background: linear-gradient(135deg, #4393da 0%, #5ea7e5 100%);
+      transform: translateY(-2px);
+    }
+
+    .start-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    /* Quiz Top Bar */
+    .quiz-topbar {
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: var(--fs-small);
+    }
+    .chip-lavender { background: var(--lavender-bg); color: var(--lavender-dark); }
+    .chip-mint { background: var(--mint-bg); color: var(--mint-dark); }
+    .chip-peach { background: var(--peach-bg); color: var(--peach-dark); }
+    .chip-sky { background: var(--sky-bg); color: #2267a8; }
+    .chip-butter { background: var(--butter-bg); color: #8c5a08; }
+
+    .timer-badge {
+      font-variant-numeric: tabular-nums;
+      font-size: 1.2rem;
+      padding: 7px 16px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #ece7fa;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--mint) 0%, var(--lavender) 100%);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Question Navigator Grid */
+    .nav-panel {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .nav-dot {
+      height: 44px;
+      border-radius: 12px;
+      border: 2px solid #e3dcf5;
+      background: #faf9ff;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .nav-dot.answered {
+      background: var(--mint-bg);
+      border-color: var(--mint);
+      color: var(--mint-dark);
+    }
+    .nav-dot.current {
+      background: var(--lavender);
+      border-color: var(--lavender-dark);
+      color: #ffffff;
+      transform: scale(1.06);
+    }
+
+    /* Question Display */
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed var(--border);
+    }
+
+    .q-stem {
+      font-size: var(--fs-question);
+      font-weight: 700;
+      line-height: 1.85;
+      color: var(--ink);
+      margin-bottom: 20px;
+      word-break: break-word;
+    }
+
+    .inline-img-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 1.5px solid #dfd8f5;
+      border-radius: 10px;
+      padding: 4px 8px;
+      margin: 2px 6px;
+      vertical-align: middle;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+    .inline-img-wrap img {
+      display: block;
+      max-height: 58px;
+      min-height: 26px;
+      width: auto;
+      max-width: 280px;
+      object-fit: contain;
+    }
+
+    .block-img-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffffff;
+      border: 2px solid #e6e0f5;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin: 14px 0 22px;
+      box-shadow: 0 3px 10px rgba(43, 38, 64, 0.04);
+    }
+    .block-img-wrap img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      max-height: 320px;
+      object-fit: contain;
+    }
+
+    .code-block {
+      background: #f8f7fc;
+      border: 2px solid #dfd8f5;
+      border-left: 6px solid var(--lavender);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      margin: 14px 0 22px;
+      font-family: "JetBrains Mono", "Consolas", "Courier New", monospace;
+      font-size: 1.2rem;
+      line-height: 1.7;
+      color: #241f3d;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    /* Math fraction styling for Q223 */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      line-height: 1.15;
+    }
+    .frac .num {
+      border-bottom: 2px solid currentColor;
+      padding: 0 6px 2px;
+    }
+    .frac .den {
+      padding: 2px 6px 0;
+    }
+
+    /* Vertical Options List (直行排列) */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .option-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      text-align: left;
+      padding: 16px 20px;
+      background: #fcfbff;
+      border: 2.5px solid #e4def5;
+      border-radius: var(--radius-md);
+      font-size: var(--fs-option);
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      line-height: 1.6;
+    }
+
+    .option-card:hover {
+      background: var(--lavender-bg);
+      border-color: var(--lavender);
+      transform: translateX(4px);
+    }
+
+    .option-card.selected {
+      background: var(--lavender-bg);
+      border-color: var(--lavender-dark);
+      box-shadow: 0 6px 18px rgba(111, 94, 232, 0.2);
+    }
+
+    .opt-num {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #d5ccf2;
+      color: var(--lavender-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+
+    .option-card.selected .opt-num {
+      background: var(--lavender-dark);
+      border-color: var(--lavender-dark);
+      color: #ffffff;
+    }
+
+    .opt-img-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 1.5px solid #e2dcf2;
+      border-radius: 10px;
+      padding: 6px 12px;
+      min-width: 56px;
+      min-height: 44px;
+    }
+    .opt-img-box img {
+      display: block;
+      min-height: 30px;
+      max-height: 76px;
+      width: auto;
+      max-width: 240px;
+      object-fit: contain;
+    }
+
+    /* Bottom Quiz Actions */
+    .quiz-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 2px dashed var(--border);
+    }
+
+    /* Results Screen */
+    .score-hero {
+      background: linear-gradient(135deg, #e5fbf3 0%, #f1eeff 52%, #fff2ec 100%);
+      border: 2px solid #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 32px 26px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 24px;
+    }
+
+    .score-big {
+      font-size: 4rem;
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--lavender-dark);
+      margin: 8px 0;
+    }
+
+    .score-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    .export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    /* Review Cards */
+    .review-card {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .review-card.is-correct {
+      border-left: 8px solid var(--mint);
+    }
+    .review-card.is-wrong {
+      border-left: 8px solid var(--peach);
+    }
+
+    .review-opt {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 2px solid #ece8f6;
+      background: #fcfbff;
+      font-size: var(--fs-option);
+      font-weight: 600;
+      line-height: 1.55;
+    }
+    .review-opt.opt-correct {
+      background: var(--mint-bg);
+      border-color: var(--mint);
+      color: #125842;
+      font-weight: 800;
+    }
+    .review-opt.opt-wrong-pick {
+      background: var(--peach-bg);
+      border-color: var(--peach);
+      color: #962f1d;
+      font-weight: 800;
+    }
+
+    .exp-box {
+      margin-top: 16px;
+      padding: 16px 20px;
+      background: var(--butter-bg);
+      border: 2px solid #f5dca0;
+      border-radius: var(--radius-md);
+      font-size: var(--fs-body);
+      line-height: 1.75;
+      color: #5c3e08;
+    }
+    .exp-box strong {
+      color: #3d2803;
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 38, 64, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 480px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(43, 38, 64, 0.25);
+      text-align: center;
+    }
+    .modal-box h3 {
+      margin: 0 0 12px;
+      font-size: 1.5rem;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+      z-index: 120;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 680px) {
+      .container { padding: 14px 12px 48px; }
+      .card, .hero-card, .score-hero { padding: 20px 16px; }
+      .input-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 1.7rem; }
+      .q-stem { font-size: 1.3rem; }
+      .option-card, .review-opt { font-size: 1.15rem; padding: 13px 14px; }
+      .quiz-footer { justify-content: center; }
+    }
+
+    @media print {
+      body { background: #ffffff !important; font-size: 12pt !important; }
+      .top-utility, .export-bar, .filter-tabs, .no-print { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      .score-hero, .review-card { box-shadow: none !important; border: 1.5px solid #cccccc !important; }
+      .review-card { page-break-inside: avoid; break-inside: avoid; margin-bottom: 14px; padding: 14px; }
+      .q-stem { font-size: 13pt !important; }
+      .review-opt { font-size: 11.5pt !important; padding: 8px 12px !important; }
+      .exp-box { font-size: 11pt !important; padding: 10px 14px !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-utility no-print">
+      <button type="button" id="fontToggleBtn" class="font-toggle-btn">🔤 切換特大字體</button>
+    </div>
+
+    <!-- VIEW 1: HOME / SETUP -->
+    <section id="homeView">
+      <div class="hero-card">
+        <div class="hero-badge">桃園市 114 學年度國民中學技藝競賽・動力機械職群 250 題庫</div>
+        <h1 class="hero-title">技藝競賽動力機械職群筆試</h1>
+        <p class="hero-sub">隨機抽題不重複・保留原始選項順序・完整圖形呈現・自動批改詳解與匯出</p>
+      </div>
+
+      <div class="card">
+        <h2 class="section-label">
+          <span>👤 考生資料</span>
+          <span class="section-tag">成績單與匯出檔案使用</span>
+        </h2>
+        <div class="input-grid">
+          <div class="field-group">
+            <label for="studentIdInput">學號</label>
+            <input type="text" id="studentIdInput" class="text-input" placeholder="請輸入學號（例如：1140101）" autocomplete="off" />
+          </div>
+          <div class="field-group">
+            <label for="studentNameInput">姓名</label>
+            <input type="text" id="studentNameInput" class="text-input" placeholder="請輸入姓名（例如：王小明）" autocomplete="off" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-label">
+          <span>📚 選擇出題範圍（可複選）</span>
+          <span class="section-tag" id="poolCountBadge">目前已選範圍：250 題</span>
+        </h2>
+        <div class="pill-grid" id="rangeButtons">
+          <button type="button" class="choice-btn range-all active" data-range="all">✨ 全選 (1～250 題)</button>
+          <button type="button" class="choice-btn" data-range="1-50">1～50 題</button>
+          <button type="button" class="choice-btn" data-range="51-100">51～100 題</button>
+          <button type="button" class="choice-btn" data-range="101-150">101～150 題</button>
+          <button type="button" class="choice-btn" data-range="151-200">151～200 題</button>
+          <button type="button" class="choice-btn" data-range="201-250">201～250 題</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-label">
+          <span>📝 選擇測驗題數（預設 50 題）</span>
+          <span class="section-tag" id="drawCountBadge">本次將抽出：50 題</span>
+        </h2>
+        <div class="pill-grid" id="countButtons">
+          <button type="button" class="choice-btn count-btn" data-count="10">10 題</button>
+          <button type="button" class="choice-btn count-btn" data-count="20">20 題</button>
+          <button type="button" class="choice-btn count-btn" data-count="30">30 題</button>
+          <button type="button" class="choice-btn count-btn active" data-count="50">50 題（預設）</button>
+          <button type="button" class="choice-btn count-btn" data-count="100">100 題</button>
+          <button type="button" class="choice-btn count-btn" data-count="all">全部題目</button>
+        </div>
+        <div class="hint-box" id="setupHint">
+          💡 系統將從您選擇的範圍中隨機抽出不重複題目，並維持原始題庫 (1)(2)(3)(4) 選項順序不更動。
+        </div>
+      </div>
+
+      <div class="start-row">
+        <button type="button" id="startQuizBtn" class="btn-primary">🚀 開始測驗（進入第 1 題）</button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: QUIZ IN PROGRESS -->
+    <section id="quizView" class="hidden">
+      <div class="quiz-topbar">
+        <div class="meta-chips">
+          <span class="chip chip-sky" id="quizStudentBadge">👤 考生</span>
+          <span class="chip chip-lavender" id="quizProgressBadge">第 1 / 50 題</span>
+          <span class="chip chip-mint" id="quizAnsweredBadge">已作答 0 / 50</span>
+        </div>
+        <div class="meta-chips">
+          <span class="chip chip-peach timer-badge" id="timerBadge">⏱ 00:00</span>
+          <button type="button" id="toggleNavBtn" class="btn-secondary" style="padding:8px 16px;font-size:1rem;">📋 題號總覽</button>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgressBar" style="width: 2%;"></div>
+        </div>
+      </div>
+
+      <div id="navPanel" class="nav-panel hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <strong>點擊題號可快速跳轉（綠色＝已作答、紫色＝目前題目）</strong>
+          <button type="button" id="closeNavBtn" class="font-toggle-btn">✕ 收合</button>
+        </div>
+        <div class="nav-grid" id="navGrid"></div>
+      </div>
+
+      <div class="card" id="questionCard">
+        <div class="q-header">
+          <div class="meta-chips">
+            <span class="chip chip-lavender" id="qIndexChip" style="font-size:1.15rem;">第 1 題</span>
+            <span class="chip chip-butter" id="qOrigIdChip">原題庫第 1 題</span>
+          </div>
+          <span class="chip chip-mint hidden" id="qAnsweredChip">✓ 已選擇答案</span>
+        </div>
+
+        <div class="q-stem" id="qStem"></div>
+        <div id="qMediaArea"></div>
+        <div class="options-list" id="qOptionsList"></div>
+
+        <div class="quiz-footer">
+          <button type="button" id="prevBtn" class="btn-secondary">⬅ 上一頁</button>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+            <button type="button" id="nextBtn" class="btn-secondary btn-sky">下一頁 ➡</button>
+            <button type="button" id="submitBtn" class="btn-secondary btn-peach">✅ 繳交試卷</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RESULTS & EXPLANATIONS -->
+    <section id="resultView" class="hidden">
+      <div id="pdfExportRoot">
+        <div class="score-hero">
+          <div class="hero-badge">技藝競賽動力機械職群筆試・測驗成績與詳解</div>
+          <div class="score-big" id="scoreBig">0 分</div>
+          <div style="font-size:1.3rem;font-weight:800;color:var(--ink);" id="scoreSubText">答對 0 / 50 題</div>
+
+          <div class="score-stats" id="scoreMetaChips"></div>
+
+          <div class="export-bar no-print">
+            <button type="button" id="downloadPdfBtn" class="btn-secondary btn-peach">📄 下載 PDF 檔</button>
+            <button type="button" id="printPdfBtn" class="btn-secondary btn-sky">🖨️ 列印 / 另存 PDF</button>
+            <button type="button" id="downloadCsvBtn" class="btn-secondary btn-mint">📊 下載 CSV 檔</button>
+            <button type="button" id="retryWrongBtn" class="btn-secondary">🔁 錯題重練</button>
+            <button type="button" id="backHomeBtn" class="btn-secondary">🏠 重新測驗</button>
+          </div>
+        </div>
+
+        <div class="filter-tabs no-print" id="reviewFilterTabs">
+          <button type="button" class="choice-btn active" data-filter="all">全部題目</button>
+          <button type="button" class="choice-btn" data-filter="wrong">僅看錯題</button>
+          <button type="button" class="choice-btn" data-filter="correct">僅看答對</button>
+          <button type="button" class="choice-btn" data-filter="unanswered">未作答</button>
+        </div>
+
+        <div id="reviewList"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- In-page Confirmation Modal -->
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 id="modalTitle">確定要繳交試卷嗎？</h3>
+      <p id="modalMessage" style="font-size:1.15rem;color:var(--ink-soft);margin:0;"></p>
+      <div class="modal-actions">
+        <button type="button" id="modalCancelBtn" class="btn-secondary">繼續作答</button>
+        <button type="button" id="modalConfirmBtn" class="btn-secondary btn-peach">確定繳交</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const QUESTION_BANK = [{"id": 1, "ans": 2, "stem": "變速齒輪中，齒輪齒數與齒輪轉速", "options": ["成正比", "成反比", "平方成正比", "平方成反比"], "exp": "互相嚙合的齒輪組中，齒數愈多轉速愈慢、齒數愈少轉速愈快（N₁×T₁ = N₂×T₂），故齒輪齒數與轉速「成反比」。"}, {"id": 2, "ans": 2, "stem": "液壓離合器所使用之液壓油是", "options": ["黃油", "煞車油", "自動變速箱油", "機油"], "exp": "汽車液壓式離合器作動系統與煞車系統原理相同，所使用的工作液壓油為「煞車油」（如 DOT3/DOT4）。"}, {"id": 3, "ans": 1, "stem": "兩電阻器串聯後", "options": ["電阻增加", "電阻降低", "電壓增高", "通過電流加大"], "exp": "電阻串聯時總電阻 R_total = R₁ + R₂，因此兩電阻串聯後「電阻增加」，流過電流減小。"}, {"id": 4, "ans": 2, "stem": "將汽缸內的混合氣予以壓縮，此為四行程引擎中的", "options": ["進氣", "壓縮", "動力", "排氣行程"], "exp": "四行程引擎依序為進氣、壓縮、動力、排氣；將汽缸內混合氣壓縮升溫升壓的行程即為「壓縮行程」。"}, {"id": 5, "ans": 1, "stem": "十三片的分電池，裡面有幾片正極板", "options": ["6 片", "7 片", "8 片", "5 片"], "exp": "鉛酸電瓶每格分電池的負極板必比正極板多 1 片（使每片正極板兩側都能充分反應），13 片極板中負極板 7 片、正極板「6 片」。"}, {"id": 6, "ans": 2, "stem": "拆卸煞車油管接頭時，需使用", "options": ["扭力扳手", "油管扳手", "活動扳手", "梅花扳手"], "exp": "煞車油管接頭材質較軟且有油管穿過，須使用包覆面較廣且帶開口的「油管扳手」拆裝，避免將六角螺帽轉圓滑牙。"}, {"id": 7, "ans": 3, "stem": "用來安裝連桿大端之部位稱為", "options": ["曲軸頸", "曲軸壁", "曲軸銷", "凸輪軸"], "exp": "曲軸上與連桿大端結合、偏心旋轉的軸頸部位稱為「曲軸銷（Crankpin）」。"}, {"id": 8, "ans": 2, "stem": "雙迴路煞車系統中，如一後輪漏油則", "options": ["四輪均有煞車作用", "僅兩輪有煞車作用", "其他各輪還有煞車作用", "四輪均沒有煞車作用"], "exp": "雙迴路煞車系統將四輪分為兩組獨立液壓迴路，當其中一迴路（如一後輪）漏油失效時，另一迴路仍正常運作，故「僅兩輪有煞車作用」。"}, {"id": 9, "ans": 4, "stem": "分解引擎時", "options": ["引擎應置於工作桌上", "引擎放在地上以免造成工作桌髒污", "引擎置於工具車上", "引擎應先裝在引擎分解架上"], "exp": "分解引擎時為確保作業安全、方便翻轉及避免機件受損，應先將引擎固定安裝在專用「引擎分解架上」。"}, {"id": 10, "ans": 4, "stem": "下列何種燈須經點火開關控制", "options": ["危險警告燈", "小燈", "煞車燈", "倒車燈"], "exp": "危險警告燈、小燈、煞車燈為安全警示用途，即使關閉點火開關仍可直接操作；「倒車燈」須經點火開關（IG ON）供電控制。"}, {"id": 11, "ans": 1, "stem": "電路配置時，保險絲應與受保護元件", "options": ["串聯", "並聯", "複聯", "串聯後再並聯"], "exp": "保險絲的功能是當過電流發生時自行熔斷切斷電源，因此必須與受保護元件「串聯」。"}, {"id": 12, "ans": 4, "stem": "下列何者是扭力之單位？", "options": ["kg/cm", "kg", "cm", "kg-cm"], "exp": "扭力（力矩）等於力乘以力臂，公制常用單位為「kg-cm」或 kg-m（N-m）。"}, {"id": 13, "ans": 3, "stem": "稀釋強酸時應", "options": ["把水緩慢注入酸中", "將酸快速加入水中", "將酸緩慢加入水中", "把水迅速注入酸中"], "exp": "稀釋濃硫酸等強酸會放出大量熱能，務必「將酸緩慢加入水中」並攪拌，切不可將水倒入酸中以免劇烈沸騰噴濺。"}, {"id": 14, "ans": 3, "stem": "拆裝火星塞應該使用", "options": ["開口扳手", "梅花扳手", "火星塞套筒扳手", "扭力扳手"], "exp": "火星塞位置深陷且外殼為易碎瓷體，應使用內附橡膠墊圈保護的專用「火星塞套筒扳手」拆裝。"}, {"id": 15, "ans": 3, "stem": "相鄰二缸之汽缸壓縮壓力均很低，其最可能原因為", "options": ["活塞環磨損", "氣門燒壞", "汽缸床墊片燒壞", "氣門導管磨損"], "exp": "若僅單缸壓力低可能為活塞環或氣門問題；但「相鄰二缸」壓縮壓力同時很低，最常見原因是兩缸之間的「汽缸床墊片燒壞」導致互漏。"}, {"id": 16, "ans": 4, "stem": "閃光器的 X 線頭應接到", "options": ["轉向燈", "搭鐵", "指示燈", "電源"], "exp": "傳統三接腳（或二接腳）閃光器接腳代號：X（或 B）接「電源」、L 接方向燈開關（轉向燈）、P 接儀表指示燈。"}, {"id": 17, "ans": 4, "stem": "轉速錶有兩條線時，其接線方法為", "options": ["一條接在電瓶正極另一條接在電瓶負極", "一條接在發火線圈（接電源端）另一條接在電瓶搭鐵極上", "一條接在發火線圈（接電源端）另一條接分電盤底座", "一條接發火線圈（分電盤端）另一條接在搭鐵極"], "exp": "傳統點火式轉速錶量測點火脈衝頻率，兩條接線為「一條接發火線圈負極（分電盤端），另一條接在搭鐵極」。"}, {"id": 18, "ans": 2, "stem": "配合曲軸與凸輪軸間的相關位置，間接地配合氣門與活塞的位置稱為", "options": ["點火正時", "氣門正時", "活塞銷孔偏置", "氣門重疊"], "exp": "曲軸與凸輪軸透過正時皮帶或鏈條配合相對位置，以精準控制氣門開閉與活塞運動的時機，稱為「氣門正時」。"}, {"id": 19, "ans": 3, "stem": "電瓶電水經常不足，其可能原因為", "options": ["電瓶損壞", "充電不足", "過度充電", "發電機損壞"], "exp": "電瓶若長期「過度充電」，會使電解液溫度過高並劇烈電解產生氫氣與氧氣逸散，導致電瓶水經常不足。"}, {"id": 20, "ans": 2, "stem": "方向燈會閃滅是由於線路中裝有", "options": ["調整器", "閃光器", "燈泡", "交流發電機"], "exp": "方向燈電路中串接「閃光器（Flasher）」，利用其週期性通斷作用使方向燈規律閃滅。"}, {"id": 21, "ans": 1, "stem": "現代引擎汽缸，多用鋁合金鑄造而成，採用鋁合金的主要理由是", "options": ["導熱性良好", "不生銹", "比鑄鐵膨脹率低", "重量輕"], "exp": "鋁合金相較於鑄鐵具有極佳的散熱能力，現代引擎汽缸採用鋁合金鑄造的主要理由為「導熱性良好」（且重量較輕）。"}, {"id": 22, "ans": 2, "stem": "從事酸鹼等腐蝕性之工作處理時應戴上", "options": ["棉製手套", "橡皮手套", "皮革手套", "石棉手套"], "exp": "處理酸鹼電解液等腐蝕性液體時，應配戴耐酸鹼不滲透的「橡皮手套」保護雙手。"}, {"id": 23, "ans": 1, "stem": "離合器片自然磨耗時，其踏板之自由行程（Free Travel）", "options": ["變小", "變大", "不變", "不一定"], "exp": "離合器摩擦片隨使用自然磨薄時，膜片彈簧內端（釋放桿）會向後退靠向釋放軸承，導致踏板「自由行程變小」。"}, {"id": 24, "ans": 3, "stem": "齒輪系中，齒輪轉速較慢者，意即扭力", "options": ["較小", "不變", "較大", "無關"], "exp": "在相同傳遞功率下（P = T × ω），轉速愈慢的齒輪輸出「扭力較大」（低速檔大齒輪即為減速增扭）。"}, {"id": 25, "ans": 2, "stem": "水冷式引擎比氣冷式引擎之優點為", "options": ["引擎溫熱時間短", "冷卻效果佳", "保養容易", "系統造價較便宜"], "exp": "水冷式引擎利用冷卻液循環與水箱散熱，相較氣冷式引擎具有「冷卻效果佳」、引擎工作溫度穩定與噪音較低等優點。"}, {"id": 26, "ans": 2, "stem": "指針式三用電錶量測電阻時，若待測電阻愈大，則指針偏轉角度", "options": ["越大", "越小", "一樣", "無法確定"], "exp": "指針式三用電錶歐姆檔刻度由右（0Ω）向左（∞Ω）遞增，待測電阻愈大時流經表頭電流愈小，故指針偏轉角度「越小」。"}, {"id": 27, "ans": 2, "stem": "對一個髒汙的空氣濾清器濾芯而言，下列何者敘述為非？", "options": ["可能把污穢物隨空氣帶入汽缸", "和燃油消耗量無關", "會改變空燃比", "會縮短引擎壽命"], "exp": "空氣濾清器髒汙阻塞會造成進氣阻力變大、混合氣過濃，導致燃油消耗量增加，故選項 (2)「和燃油消耗量無關」為非。"}, {"id": 28, "ans": 3, "stem": "水冷式機器腳踏車，旋開機油量尺，發覺機油有白乳化之情形，其主要原因為", "options": ["燃油泵浦壓力過高", "機油泵密封不良", "水泵浦油封損壞", "活塞環磨損"], "exp": "水冷式機車機油呈現白乳化代表冷卻水滲入機油中，常見原因為「水泵浦油封損壞」（或汽缸床墊片沖毀）。"}, {"id": 29, "ans": 4, "stem": "對於越野型機器腳踏車的輪胎胎紋，通常採用", "options": ["直條紋", "橫向紋", "直橫紋", "塊狀紋"], "exp": "越野型機車行駛於泥濘、碎石與非鋪裝路面，輪胎採用深溝大顆粒的「塊狀紋（巧克力胎）」以提供強大抓地力。"}, {"id": 30, "ans": 4, "stem": "化油器漏油之原因，下列敘述何者錯誤", "options": ["尖針活門磨損", "浮筒室 O形環破裂", "浮筒室墊片破裂", "空氣管阻塞"], "exp": "尖針活門磨損、浮筒室 O 形環或墊片破裂皆會造成化油器漏油；「空氣管阻塞」影響進氣與混合比，不會直接導致漏油。"}, {"id": 31, "ans": 1, "stem": "汽門腳間隙可用下列哪一量具測量？", "options": ["厚薄規", "鋼尺", "游標卡尺", "火星塞間隙量規"], "exp": "汽門腳間隙（氣門間隙）非常微小（約 0.05～0.35mm），須使用「厚薄規（間隙規）」插入量測。"}, {"id": 32, "ans": 4, "stem": "連桿軸承須有適當間隙，其主要原因是", "options": ["使連桿容易轉動", "增加扭力", "增加馬力", "建立油膜"], "exp": "連桿軸承（大端波司）與曲軸銷之間保留適當油膜間隙，最主要目的是讓壓力機油進入以「建立油膜」，避免金屬直接乾摩擦咬死。"}, {"id": 33, "ans": 1, "stem": "煞車踏板放鬆後，煞車油能由分泵回流是靠", "options": ["蹄片間的回拉彈簧", "分泵內的彈簧", "慣性", "踏板的回拉彈簧"], "exp": "煞車踏板放鬆液壓卸除後，鼓式煞車是依靠煞車「蹄片間的回拉彈簧」將蹄片拉回原位，順勢將分泵內的煞車油推回總泵。"}, {"id": 34, "ans": 3, "stem": "橢圓形活塞，直徑最大處是", "options": ["活塞環岸", "活塞銷", "與活塞銷成90 度之裙部", "活塞頂部"], "exp": "橢圓形活塞為補償受熱後活塞銷孔座方向膨脹較大的特性，冷態時設計成「與活塞銷成 90 度之裙部（推力面）」直徑最大。"}, {"id": 35, "ans": 1, "stem": "鼓式煞車來令片之斷面作成 T 型，其主要目的？", "options": ["增加強度", "增加美觀", "耐熱", "煞車較靈敏"], "exp": "鼓式煞車蹄片（來令片底座）斷面製成 T 型（肋骨結構），主要目的是在不大幅增重下「增加強度」與抗彎曲剛性。"}, {"id": 36, "ans": 2, "stem": "測試充電電流可使用何種儀器", "options": ["電壓錶", "電流錶", "歐姆錶", "轉速錶"], "exp": "測試發電機對電瓶的充電電流大小，應使用「電流錶」串聯於充電迴路（或使用鉤式電流錶）量測。"}, {"id": 37, "ans": 3, "stem": "站在引擎前方面對第一缸時，若已知曲軸為順時針轉，則動力衝擊面應在哪一個方向?", "options": ["前", "後", "左", "右"], "exp": "面對引擎前方曲軸順時針旋轉時，動力行程活塞受燃氣下推、連桿向右側傾斜，使活塞受力壓向汽缸壁的「左」側（即動力衝擊面／主推力面）。"}, {"id": 38, "ans": 2, "stem": "使用活動扳手時，應以下列何者受力", "options": ["轉動邊", "固定邊", "螺紋", "活動邊"], "exp": "使用活動扳手施力時，力量應由「固定邊」承受（朝活動邊方向扳轉），以避免活動顎受力過大而鬆動變形損壞。"}, {"id": 39, "ans": 3, "stem": "螺絲或螺帽位置於機件比較凹進去的地方，應使用（　）拆卸。", "options": ["開口扳手", "扭力扳手", "套筒扳手", "梅花扳手"], "exp": "位於機件深凹處的螺絲或螺帽，開口與梅花扳手皆無法伸入，應使用搭配接桿的「套筒扳手」拆卸。"}, {"id": 40, "ans": 2, "stem": "橢圓形活塞，最大之優點是", "options": ["溫度高時，接觸面積小", "冷引擎運轉，噪音小", "活塞與缸壁之間隙，可以較小", "省油"], "exp": "橢圓形活塞在冷引擎時推力面間隙較小，可避免活塞敲擊缸壁，最大優點為「冷引擎運轉，噪音小」。"}, {"id": 41, "ans": 4, "stem": "鎖緊汽缸蓋螺絲之順序必須", "options": ["由左向右", "由右向左", "由外向中間", "由中間向外按修護手冊順序鎖緊"], "exp": "鎖緊汽缸蓋螺絲必須「由中間向外按修護手冊規定順序分次鎖緊」，以避免汽缸蓋受應力變形翹曲而漏氣漏水。"}, {"id": 42, "ans": 4, "stem": "有關水冷式系統，下列敘述何者錯誤？", "options": ["水箱芯子有管式、蜂巢式", "水泵浦的作動是採用離心式", "水箱精的優點是熱效率高", "冷卻水定期換新後，不用洩除水管中的空氣"], "exp": "水冷系統更換冷卻水後，必須發動引擎並透過放氣螺絲或水箱口「洩除水管中的空氣」，否則會產生氣阻導致引擎過熱，故選項 (4) 錯誤。"}, {"id": 43, "ans": 1, "stem": "電瓶的搭鐵極性裝反時，會使交流發電機的", "options": ["二極體燒壞", "磁場線圈燒壞", "輸出電壓極性相反", "保險絲燒斷"], "exp": "交流發電機內裝有整流二極體，若電瓶正負極搭鐵極性裝反，會導致二極體正向短路瞬間流過極大電流而使「二極體燒壞」。"}, {"id": 44, "ans": 2, "stem": "調整分電盤的白金間隙是在", "options": ["白金剛打開時", "白金完全打開時", "白金完全閉合時", "白金剛閉合時"], "exp": "調整傳統分電盤白金接點間隙時，應將凸輪頂點頂開白金臂至「白金完全打開時」以厚薄規量測調整。"}, {"id": 45, "ans": 2, "stem": "活塞行程長度恰等於", "options": ["活塞長度", "曲軸銷回轉直徑", "連桿長度", "曲軸銷回轉半徑"], "exp": "活塞從上死點移動至下死點的距離（行程 S）恰好等於曲軸銷旋轉一圈的圓直徑，即「曲軸銷回轉直徑」（2 倍曲軸半徑）。"}, {"id": 46, "ans": 2, "stem": "針對機器腳踏車燃油噴射引擎，其油壓調節裝置為何種形式？", "options": ["柱塞室", "真空式", "彈簧式", "油壓式"], "exp": "機器腳踏車噴射引擎的油壓調節器常利用進氣歧管真空度控制回油膜片以維持噴油壓差恆定，多屬「真空式」（本題庫標準答案）。"}, {"id": 47, "ans": 3, "stem": "如果沒有 12 伏特電瓶，可以將 2 個 6 伏特電瓶", "options": ["複聯", "並聯", "串聯", "串、並聯均可"], "exp": "電池串聯時總電壓相加、容量不變，將 2 個 6V 電瓶「串聯」即可得到 12V 電壓。"}, {"id": 48, "ans": 1, "stem": "量測汽缸之壓縮力特別低，如加少許機油後，壓力即刻升高則", "options": ["活塞環漏氣", "汽缸頭墊片漏氣", "氣門座漏汽", "汽缸蓋破裂"], "exp": "量測汽缸壓縮力偏低時，加入少許機油若壓力立即升高，表示機油暫時填補了活塞環與缸壁間的縫隙，故障原因為「活塞環漏氣」。"}, {"id": 49, "ans": 2, "stem": "喇叭繼電器上之 H 線頭，應連接", "options": ["電源", "喇叭", "搭鐵", "開關"], "exp": "喇叭繼電器端子代號：B 接電瓶電源、S 接喇叭開關、H（Horn）接「喇叭」。"}, {"id": 50, "ans": 2, "stem": "飛輪中央所配裝的軸承係用來支持", "options": ["飛輪", "離合器軸", "壓板", "引擎曲軸"], "exp": "手排車飛輪中央裝配的導引軸承（Pilot Bearing），係用來支撐變速箱輸入軸前端，即「離合器軸」。"}, {"id": 51, "ans": 3, "stem": "活塞的那一個方向，叫做推力面（衝擊面）？", "options": ["活塞銷的方向", "和活塞銷成 45 度的方向", "和活塞銷成 90 度的方向", "和活塞銷成60 度的方向"], "exp": "活塞在汽缸內承受側推力的方向與曲軸旋轉平面平行，即「和活塞銷成 90 度的方向」，稱為推力面（衝擊面）。"}, {"id": 52, "ans": 3, "stem": "檢查冷卻水量時，應在引擎何種狀態下檢查？", "options": ["熱車", "溫車", "冷車", "任何時機皆可"], "exp": "檢查水箱冷卻水量必須在「冷車」狀態下進行，熱車開啟水箱蓋會因內部高壓導致滾燙冷卻液噴出燙傷。"}, {"id": 53, "ans": 3, "stem": "將火星塞之間隙適度加大時，則", "options": ["能供電壓升高", "能供電壓降低", "火星塞跳火電壓升高", "火星塞跳火電壓降低"], "exp": "火星塞電極間隙加大時，空氣絕緣層變厚，擊穿間隙所需的電壓提高，故「火星塞跳火電壓升高」。"}, {"id": 54, "ans": 1, "stem": "汽油噴射引擎之噴油嘴阻塞會造成", "options": ["混合氣過稀", "混合氣過濃", "油壓過高", "油壓過低"], "exp": "噴油嘴阻塞會使實際噴入汽缸的汽油量減少，在進氣量不變下造成「混合氣過稀」。"}, {"id": 55, "ans": 4, "stem": "燃料系統中的汽油其主要成份是", "options": ["碳、矽", "碳、鉻", "碳、氮", "碳氫化合物"], "exp": "汽油係由石油分餾提煉而成，其主要化學成份為碳與氫組成的「碳氫化合物（HC）」。"}, {"id": 56, "ans": 4, "stem": "安裝機器腳踏車之組件時，下列何項不須依規定扭力值鎖緊？", "options": ["引擎汽缸頭", "火星塞", "引擎洩油螺栓", "輪胎氣嘴帽"], "exp": "汽缸頭、火星塞與洩油螺栓皆須依規定扭力值鎖緊以防漏氣漏油或滑牙；「輪胎氣嘴帽」僅為防塵用，徒手旋緊即可，不須扭力扳手。"}, {"id": 57, "ans": 3, "stem": "機器腳踏車輪胎側面有黃色“○”型標示，其代表", "options": ["輪胎出廠檢查合格", "製造時模具代號", "對準氣嘴", "無內胎記號"], "exp": "輪胎側面的黃色圓點「○」標示代表該輪胎最輕點，安裝輪胎時應將其「對準氣嘴」（輪圈最重處）以利靜平衡。"}, {"id": 58, "ans": 2, "stem": "四行程八缸直列汽油引擎若排氣門在下死點前 44°開啟，其動力重疊為", "options": ["44°", "46°", "54°", "56°"], "exp": "四行程八缸引擎點火間隔角度 = 720° / 8 = 90°。單缸動力有效角度 = 180° - 44° = 136°。動力重疊角 = 136° - 90° =「46°」。"}, {"id": 59, "ans": 4, "stem": "通常汽油引擎第二道壓縮環表面鍍何種金屬以增加磨合性", "options": ["鉻", "鋁", "鉛", "氧化鐵"], "exp": "第一道壓縮環常鍍鉻以耐磨耗，第二道壓縮環表面則常進行磷酸鹽或「氧化鐵」處理以增加初期運轉的磨合性。"}, {"id": 60, "ans": 1, "stem": "關於造成地球溫室效應，與引擎排放廢氣有關的是下列何者氣體？", "options": ["CO<sub>2<\/sub>", "CO", "CH", "H<sub>2<\/sub>O"], "exp": "引擎燃燒化石燃料排放的廢氣中，「CO₂（二氧化碳）」是造成全球暖化溫室效應最主要的溫室氣體。"}, {"id": 61, "ans": 2, "stem": "下列何者非機器腳踏車服務站所提倡 5S 運動之項目？", "options": ["清潔", "安全", "整頓", "整理"], "exp": "工場管理 5S 運動為：整理（Seiri）、整頓（Seiton）、清掃（Seiso）、清潔（Seiketsu）、素養（Shitsuke），不包含「安全」（加安全為 6S）。"}, {"id": 62, "ans": 1, "stem": "免保養（MF）電瓶正極版與負極版是由？", "options": ["鉛鈣合金成型", "鉛銻合金所製", "二氧化鉛", "海綿狀鉛"], "exp": "免保養（MF）電瓶的正負極板柵採用「鉛鈣合金成型」，可大幅減少自放電與充電時的水分蒸發分解。"}, {"id": 63, "ans": 3, "stem": "安裝頂上汽門式（O.H.V.）引擎的汽門彈簧時，汽門彈簧比較密的ㄧ端應面向", "options": ["引擎前方", "引擎後方", "汽缸蓋", "汽門腳"], "exp": "不等節距汽門彈簧安裝時，線圈「比較密的一端」質量較重，應朝向固定不動的「汽缸蓋」側，以減少往復慣性力並防止諧振。"}, {"id": 64, "ans": 3, "stem": "防止空氣滲入煞車管路是煞車總泵中的", "options": ["進油孔", "回油孔", "防止門或稱調節門", "第二皮碗作用"], "exp": "煞車總泵出口處裝有「防止門（調節門／殘壓閥）」，可維持管路微小殘壓以防止外部空氣滲入煞車管路。"}, {"id": 65, "ans": 1, "stem": "線路圖上的電線如標示為－WB－則表示該電線的顏色為", "options": ["白底黑條紋", "黑底白條紋", "白色", "黑色"], "exp": "汽車線路圖雙色電線標示原則為「底色在前、條紋色在後」，WB 中 W 為白、B 為黑，故為「白底黑條紋」。"}, {"id": 66, "ans": 3, "stem": "電子控制式汽油噴射引擎的噴油量多寡，是由下列何者決定？", "options": ["噴射器線圈匝數的多寡", "噴射器彈簧的強弱", "噴射器通電時間的長短", "噴射器油針的長短"], "exp": "電子控制式汽油噴射引擎在燃油壓力恆定下，電腦（ECU）係藉由控制「噴射器通電時間的長短（噴油脈寬）」來精準決定噴油量。"}, {"id": 67, "ans": 4, "stem": "壓力式水箱蓋的功用是控制冷卻系之", "options": ["壓力", "真空", "水", "壓力和真空"], "exp": "壓力式水箱蓋內含壓力活門與真空活門，能同時控制冷卻系統內的「壓力和真空」（高壓洩壓、冷卻負壓補水）。"}, {"id": 68, "ans": 4, "stem": "電工起子尺寸很多，其手柄或桿部皆以（　）材料製成。", "options": ["鐵材", "金屬", "鋼材", "絕緣"], "exp": "電工起子用於電氣線路檢修，為防止操作人員觸電，其手柄或桿部皆以「絕緣」材料包覆製成。"}, {"id": 69, "ans": 2, "stem": "混合氣過濃時，排出的廢氣是什麼顏色？", "options": ["白色", "黑色", "藍色", "淡黃色"], "exp": "當混合氣過濃時汽油燃燒不完全會產生大量游離碳微粒，排氣管會排出「黑色」廢氣（燒機油為藍煙、冷卻水滲入為白煙）。"}, {"id": 70, "ans": 3, "stem": "何者不屬於碟式油壓煞車的構件？", "options": ["煞車總泵", "煞車圓盤", "煞車鼓", "煞車分泵"], "exp": "碟式煞車主要構件為煞車總泵、煞車圓盤、卡鉗（分泵）與來令片；「煞車鼓」屬於鼓式煞車構件。"}, {"id": 71, "ans": 1, "stem": "愈炎熱地區選用機油時，S A E 號數應", "options": ["愈大", "愈小", "無關", "與冷天號數相同"], "exp": "SAE 機油號數愈大代表黏度愈高，愈炎熱地區引擎油溫高，為維持足夠油膜厚度，選用的 SAE 號數應「愈大」。"}, {"id": 72, "ans": 1, "stem": "若將 21W、18W、10W、5W 等 4 個燈泡串聯，則其中最亮的燈泡為", "options": ["5W", "10W", "21W", "18W"], "exp": "同額定電壓下，瓦數愈小的燈泡電阻愈大（R = V²/P），因此 5W 燈泡電阻最大。四個燈泡串聯時電流相同，依 P = I²R，電阻最大的「5W」燈泡消耗功率最大、最亮。"}, {"id": 73, "ans": 4, "stem": "良好的煞車油必需具備", "options": ["沸點低", "容易吸收外部空氣", "易腐蝕橡膠", "不易產生凍結、沸騰"], "exp": "煞車系統工作時會產生高溫且環境溫度變化大，良好煞車油必須具備高沸點、低凝點，即「不易產生凍結、沸騰」，且不腐蝕橡膠。"}, {"id": 74, "ans": 3, "stem": "在進行機器腳踏車煞車系統維修過程中，若需清潔煞車來令片時，下列何者為正確之清潔方式？", "options": ["以清水沖洗", "使用高壓空氣吹落粉末", "使用專用清潔噴劑進行清潔", "使用抹布擦拭即可"], "exp": "煞車來令片粉塵有害人體且不可沾油水，清潔時不可用高壓空氣亂吹以免吸入粉塵，應「使用專用清潔噴劑進行清潔」。"}, {"id": 75, "ans": 3, "stem": "能控制傳送或切開引擎動力輸出至變速箱的是", "options": ["引擎變速齒輪", "移位機構", "離合器", "機油泵浦的功用"], "exp": "「離合器」裝設於引擎飛輪與變速箱之間，負責平順接合或切斷引擎動力輸出至變速箱。"}, {"id": 76, "ans": 4, "stem": "調整機器腳踏車汽門間隙時應", "options": ["依個人累計之工作經驗", "依車主使用手冊操作步驟", "依與同事交換之工作經驗", "依廠牌、年份之修護手冊操作步驟調整"], "exp": "不同廠牌與年份機車的汽門間隙規範各異，調整時務必「依廠牌、年份之修護手冊操作步驟調整」。"}, {"id": 77, "ans": 1, "stem": "機器腳踏車行駛中引擎熄火有關連者為", "options": ["汽油油杯負壓管破裂", "PCV 橡皮管", "二次空氣導入管阻塞", "輪胎氣壓不足"], "exp": "化油器機車多採用負壓式汽油油杯，若「汽油油杯負壓管破裂」，引擎真空無法吸開油杯閥門供油，將導致行駛中供油中斷熄火。"}, {"id": 78, "ans": 4, "stem": "95 無鉛汽油與 92 無鉛汽油最主要差異是", "options": ["熱值", "燃點", "鉛含量", "辛烷值"], "exp": "92、95、98 無鉛汽油數字代表的是「辛烷值」，辛烷值愈高代表抗爆震能力愈強。"}, {"id": 79, "ans": 3, "stem": "何謂排氣量？", "options": ["引擎排除廢氣之總容積", "活塞吸入混合氣之總容積", "活塞移動行程容積", "化油器之大小"], "exp": "引擎排氣量係指活塞由上死點移至下死點所掃過的容積（乘以缸數），即「活塞移動行程容積」。"}, {"id": 80, "ans": 2, "stem": "測量 Camshaft 凸輪高度（cam height）值時，使用哪一量具的測量值最正確？", "options": ["游標卡尺", "外徑測微器", "厚薄規", "量缸錶"], "exp": "測量凸輪軸凸輪高度需要高達 0.01mm 的精準度，應使用「外徑測微器（分厘卡）」量測最準確。"}, {"id": 81, "ans": 2, "stem": "充滿電電瓶電水比重為", "options": ["1.300 以上", "1.260~1.280", "1.230~1.250", "1.200~1.220"], "exp": "鉛酸電瓶在標準溫度 20℃ 下充滿電時，其電解液（電瓶水）比重正常範圍為「1.260～1.280」。"}, {"id": 82, "ans": 3, "stem": "為抵消活塞及連桿之慣性作用，而在曲柄軸設有", "options": ["軸承", "華司", "配重", "曲軸銷"], "exp": "曲軸對應曲軸銷另一側設有「配重（平衡重塊）」，用以抵消活塞與連桿高速往復運動產生的慣性力與離心力，減少震動。"}, {"id": 83, "ans": 2, "stem": "分火頭以反時針方向轉動，若將分電盤外殼以順時針方向調整，會使點火正時", "options": ["變晚", "提早", "不變", "無關"], "exp": "若分火頭反時針旋轉，將分電盤外殼朝相反方向（順時針）轉動時，凸輪會更早頂開白金接點，使點火正時「提早」。"}, {"id": 84, "ans": 3, "stem": "1/20 公制游標卡尺其精度為", "options": ["0.02mm", "0.03mm", "0.05mm", "0.01mm"], "exp": "1/20 公制游標卡尺將本尺 1mm 分成 20 等分，其最小讀數精度 = 1 ÷ 20 =「0.05mm」。"}, {"id": 85, "ans": 1, "stem": "煞車鼓因長時間連續使用煞車，溫度升高，對煞車能力會有何影響？", "options": ["將使煞車能力降低", "並不影響煞車效果", "將使煞車能力提升", "油管容易漏油"], "exp": "長時間連續煞車會使煞車鼓與來令片溫度急劇升高，摩擦係數下降且鼓體熱膨脹，產生熱衰退現象，「將使煞車能力降低」。"}, {"id": 86, "ans": 3, "stem": "連桿大端螺絲依規定扭力鎖緊後，如果軸承咬住曲軸銷，則應", "options": ["修正軸承面及曲柄銷", "訂製新的軸承片", "修正曲軸銷", "修正軸承面"], "exp": "連桿大端軸承依標準扭力鎖緊後若咬住曲軸銷（間隙過小或失圓），不可隨意刮修標準軸承面，應研磨「修正曲軸銷」（並配合加大尺寸軸承片）。"}, {"id": 87, "ans": 2, "stem": "電瓶加水蓋的通氣孔有甚麼功用？", "options": ["加水", "使充電時發生的氫氣跟氧氣能夠發散掉", "使溫度能夠發散掉", "使電瓶裡面保持空氣壓力"], "exp": "電瓶充電過程中會分解水分產生易燃的氫氣與氧氣，加水蓋上的通氣孔功用即為「使充電時發生的氫氣跟氧氣能夠發散掉」，防止外殼膨脹爆裂。"}, {"id": 88, "ans": 3, "stem": "使用碟式煞車之汽車若煞車片磨損，則煞車片與煞車圓盤的間隙會", "options": ["變大", "變小", "不變", "視車種而定"], "exp": "碟式煞車具有自動間隙調整特性，隨來令片磨損，分泵活塞會略為外移並由方形油封彈回固定距離，故煞車片與圓盤間隙保持「不變」。"}, {"id": 89, "ans": 4, "stem": "換新離合器片時，應用砂紙砂磨", "options": ["飛輪面", "壓板面", "離合器片磨擦片面", "以上三個接觸面"], "exp": "更換新離合器片時，為去除表面油汙與硬化層以利初期咬合磨合，應以細砂紙輕微砂磨飛輪面、壓板面與離合器摩擦片面「以上三個接觸面」。"}, {"id": 90, "ans": 2, "stem": "那一種情形對電瓶損害最嚴重", "options": ["充電不足", "過度充電", "電解液液面過高", "比重過低"], "exp": "「過度充電」會使電瓶高溫、極板活性物質脫落、彎曲變形並加速失水，對電瓶壽命損害最嚴重。"}, {"id": 91, "ans": 2, "stem": "10A 保險絲燒毀應更換幾安培的保險絲比較安全", "options": ["8A", "10A", "12A", "15A"], "exp": "保險絲燒毀時，排除故障後應更換「相同額定安培數（10A）」的保險絲，不可換用過大規格以免失去線路保護功能。"}, {"id": 92, "ans": 1, "stem": "傳動軸上萬向接頭的功用為", "options": ["配合傳動軸的角度變化", "增加傳動軸的扭力", "配合傳動軸的長度變化", "改變傳動軸之轉動方向"], "exp": "FR 車輛行駛於凹凸路面時後軸會上下跳動，傳動軸兩端的「萬向接頭」即用來「配合傳動軸的角度變化」傳遞動力。"}, {"id": 93, "ans": 2, "stem": "FR 汽車，為配合變速箱與差速器間距離的變化，在傳動軸設計有", "options": ["萬向接頭", "滑動接頭", "傳動接頭", "中心軸承"], "exp": "後軸上下跳動時，變速箱與差速器之間的直線距離也會隨之伸縮，傳動軸上設有花鍵式「滑動接頭」來配合長度變化。"}, {"id": 94, "ans": 2, "stem": "氣門上有 IN 字表示", "options": ["該氣門用在 E 型引擎", "為進氣門", "為排氣門", "指示氣門"], "exp": "氣門上標示「IN（Intake）」代表該氣門為「進氣門」（排氣門則標示 EX）。"}, {"id": 95, "ans": 3, "stem": "比重計常用於量測哪一種液體比重？", "options": ["汽油", "機油", "電瓶水", "蒸餾水"], "exp": "修車廠常見的吸管式「比重計」專門用來量測鉛酸電瓶的「電瓶水（電解液）」比重，以判斷電瓶充電狀態。"}, {"id": 96, "ans": 3, "stem": "機器腳踏車鼓式煞車拉柄作用行程變大，下列敘述何者錯誤？", "options": ["表示間隙太大需做調整", "煞車來令片磨損需要更新", "係正常現象不必理會", "煞車鼓磨損"], "exp": "鼓式煞車拉柄行程變大代表煞車間隙過大、來令片或煞車鼓磨損，必須立即調整或檢修，絕非正常現象，故選項 (3) 錯誤。"}, {"id": 97, "ans": 1, "stem": "水冷式機器腳踏車，節溫器過早開啟，容易造成何種情形", "options": ["引擎不易達到正常工作溫度", "引擎容易過熱", "怠速不穩定", "無法啟動"], "exp": "節溫器（水龜）若過早開啟（或卡在常開位置），冷卻水過早就進入水箱大循環散熱，會造成「引擎不易達到正常工作溫度」。"}, {"id": 98, "ans": 3, "stem": "關於機器腳踏車可變喉管式化油器，何者敘述正確？", "options": ["不需阻風門之裝置", "喉管處真空度可變", "喉管處之空氣流速一定", "真空活塞移動時喉管之斷面積不變"], "exp": "可變喉管式（CV 負壓式）化油器會依進氣量自動調整真空活塞開度以改變喉管截面積，使「喉管處之空氣流速（與真空度）保持一定」。"}, {"id": 99, "ans": 3, "stem": "目前機器腳踏車的冷卻形態有", "options": ["氣冷、水冷", "氣冷、油冷", "氣冷、水冷和油冷式", "水冷、油冷"], "exp": "目前市面機器腳踏車依排氣量與性能設計，冷卻系統形態涵蓋「氣冷、水冷和油冷式」三種。"}, {"id": 100, "ans": 3, "stem": "正常機器腳踏車電瓶充電電流，設定為電瓶容量的（　）為宜。", "options": ["1/2", "1/4", "1/10", "1/20"], "exp": "電瓶標準慢速充電電流通常設定為電瓶額定容量的「1/10」（例如 10AH 電瓶以 1A 充電）最為適宜，不傷極板。"}, {"id": 101, "ans": 1, "stem": "引擎本體和燃料系統的情況正常，但拆下的火星塞有嚴重的積碳現象時應該更換", "options": ["熱度較高的火星塞", "其他廠牌的火星塞", "螺牙較短的火星塞", "熱度較低的火星塞"], "exp": "火星塞嚴重積碳代表火星塞工作溫度過低、未達自清溫度，應更換散熱較慢、「熱度較高的火星塞（熱型火星塞）」。"}, {"id": 102, "ans": 1, "stem": "10Ω 與 5Ω 的電阻，並聯後其總電阻為", "options": ["3.3Ω", "0.3Ω", "50Ω", "15Ω"], "exp": "兩電阻並聯公式 R = (R₁ × R₂) / (R₁ + R₂) = (10 × 5) / (10 + 5) = 50 / 15 ≈「3.3Ω」。"}, {"id": 103, "ans": 2, "stem": "一氧化碳對人體健康的危害主要是", "options": ["致癌", "降低血紅素輸送氧氣之功能", "氣管炎", "肝傷害"], "exp": "一氧化碳（CO）與血液中血紅素的結合力遠高於氧氣（約 200 倍），會「降低血紅素輸送氧氣之功能」，造成人體缺氧中毒。"}, {"id": 104, "ans": 3, "stem": "燃料系統中理論混合比為", "options": ["13：1", "14：1", "15：1", "17：1"], "exp": "汽油完全燃燒所需的空氣與汽油重量比（理論混合比／空燃比）約為 14.7：1，題庫近似整數為「15：1」。"}, {"id": 105, "ans": 2, "stem": "火星塞瓷體上製成一層層凸筋，是因為", "options": ["散熱", "防止漏電", "防止積碳", "防止電波干擾"], "exp": "火星塞白色絕緣瓷體表面製成波浪狀凸筋，可增加高壓電沿表面爬電的路徑長度，主要目的是「防止漏電（閃絡）」。"}, {"id": 106, "ans": 4, "stem": "與汽油引擎爆震關係最大的是汽油的", "options": ["十六烷值", "黏度", "雷氏蒸氣壓", "辛烷值"], "exp": "汽油的「辛烷值」代表其抗自燃與抗爆震的能力，與汽油引擎是否產生爆震關係最大（十六烷值為柴油著火性指標）。"}, {"id": 107, "ans": 3, "stem": "油壓式煞車系統內有空氣存在時，應", "options": ["添加煞車油", "對煞車能力沒有影響", "實施放空氣", "更換煞車軟管"], "exp": "空氣具可壓縮性，油壓煞車管路若混入空氣會導致煞車踏板變軟無力，必須「實施放空氣」將空氣完全排出。"}, {"id": 108, "ans": 1, "stem": "有關輪胎胎壓過高，下列敘述何者正確？", "options": ["胎面中央部份的磨損速度較兩邊為快", "騎乘時較為舒適", "會使汽油耗油量增加", "引擎容易過熱"], "exp": "輪胎胎壓過高時胎面中央向外鼓起受力集中，會造成「胎面中央部份的磨損速度較兩邊為快」，且乘座感變硬顛簸。"}, {"id": 109, "ans": 3, "stem": "電瓶電水經常不足，其可能原因為", "options": ["電瓶已損壞", "電瓶經常充電不足", "電瓶經常過度充電", "發電機軸承損壞"], "exp": "電瓶若經常「過度充電」，電解液過度電解與蒸發，會造成電瓶電水經常不足。"}, {"id": 110, "ans": 3, "stem": "氣門彈簧彈力太弱對引擎有何影響？", "options": ["怠速不良", "中速不良", "高速不良", "無影響"], "exp": "氣門彈簧彈力太弱時，引擎高轉速下氣門來不及迅速關閉而產生浮動跳動現象，會造成引擎「高速不良」。"}, {"id": 111, "ans": 1, "stem": "車輛裝用超速傳動（Over Drive）裝置的主要功用", "options": ["高速行駛時降低引擎轉速以延長引擎使用壽命", "超車用", "使引擎在任何轉速下傳動軸轉速比引擎快", "使引擎轉速增快"], "exp": "超速傳動（O/D 檔）齒比小於 1（傳動軸轉速大於引擎轉速），主要功用是在「高速行駛時降低引擎轉速，達到省油、降噪並延長引擎使用壽命」。"}, {"id": 112, "ans": 1, "stem": "更換汽車發電機時應先拆卸", "options": ["電瓶負極線", "發電機固定螺桿", "發電機 B 接頭", "發電機 L/S 接頭"], "exp": "進行汽車電系或發電機拆裝作業前，務必先拆卸「電瓶負極線（搭鐵線）」，避免工具誤觸車身搭鐵造成嚴重短路火花。"}, {"id": 113, "ans": 1, "stem": "電路導線線頭螺絲生銹，會使什麼改變", "options": ["電阻變大", "電流變大", "電阻變小", "電壓變大"], "exp": "導線接頭螺絲生鏽會產生氧化層導致接觸不良，使該處接觸「電阻變大」，造成壓降與發熱。"}, {"id": 114, "ans": 2, "stem": "下列何者是電流的單位？", "options": ["伏特（V）", "安培（A）", "歐姆（Ω）", "瓦特（W）"], "exp": "電流的國際標準單位為「安培（A）」（伏特為電壓、歐姆為電阻、瓦特為功率）。"}, {"id": 115, "ans": 4, "stem": "如果是某一個車輪咬死，可能的故障在", "options": ["總泵", "煞車踏板", "真空泵", "分泵"], "exp": "總泵或煞車踏板故障會影響多輪；若僅「某一個車輪」咬死不放，故障點多在該輪的「分泵（活塞生鏽卡死）」。"}, {"id": 116, "ans": 4, "stem": "油封之主要功能是", "options": ["防塵", "防漏油", "防漏水", "防漏氣防漏油及防塵"], "exp": "油封裝設於旋轉軸或往復軸處，主要功能為防止內部潤滑油與氣體外洩，並阻擋外部灰塵雜質進入，即「防漏氣、防漏油及防塵」。"}, {"id": 117, "ans": 3, "stem": "按車主使用手冊的規定，下列何者不是屬於定期保養的工作項目？", "options": ["更換火星塞", "更換機油濾清器", "更換發電機", "檢查輪胎氣壓"], "exp": "火星塞、機油濾清器與胎壓檢查皆屬定期保養項目；「發電機」屬於耐用機電總成，僅在故障損壞時才需檢修更換，非定期保養更換項目。"}, {"id": 118, "ans": 2, "stem": "引擎的汽缸頭由鋁合金鑄成，主因是鋁", "options": ["不易變形", "導熱性佳", "硬度高於鑄鐵", "承受壓力高於鑄鐵"], "exp": "引擎汽缸頭直接承受燃燒室高溫，採用鋁合金鑄造的主因是鋁「導熱性佳」（散熱快、不易產生熱點爆震）且質輕。"}, {"id": 119, "ans": 3, "stem": "影響輪胎使用壽命最大的因素", "options": ["低速行駛", "高速行駛", "胎壓過低或過高", "後傾角不正確"], "exp": "「胎壓過低或過高」會造成輪胎異常偏磨、過熱變形甚至爆胎，是影響輪胎使用壽命最直接且最大的因素。"}, {"id": 120, "ans": 4, "stem": "測量軸端間隙和齒隙的最好工具是", "options": ["游標卡尺", "間隙規", "內徑測微器", "指示量錶（千分錶）"], "exp": "測量軸向端間隙（游隙）與齒輪背隙（齒隙）屬於微小線性位移量測，最適合使用附磁座的「指示量錶（千分錶）」。"}, {"id": 121, "ans": 1, "stem": "後輪軸定位銷安裝後須分叉之目的為", "options": ["固定", "調整", "記號", "美觀"], "exp": "開口銷（定位銷）穿過輪軸與城堡螺帽後將尾部兩腳分叉折彎，目的為防止螺帽震動鬆脫，即「固定」作用。"}, {"id": 122, "ans": 4, "stem": "電瓶電水自然減少時，應添加", "options": ["比重 1.380 之稀硫酸", "比重 1.280之電水", "鹽酸水", "蒸餾水"], "exp": "電瓶水自然蒸發減少的是純水（硫酸不會蒸發），故應添加純淨無雜質的「蒸餾水」，不可隨意添加硫酸。"}, {"id": 123, "ans": 1, "stem": "點火正時太晚時，會發生", "options": ["引擎過熱", "回火", "排氣中 NOx 含量增加", "爆震"], "exp": "點火正時太晚時，混合氣在活塞下行後仍持續燃燒，火焰接觸汽缸壁與排氣門時間變長、熱能無法有效轉為動力，會造成「引擎過熱」且無力。"}, {"id": 124, "ans": 3, "stem": "起動馬達電磁開關上之 M 線頭應接", "options": ["電瓶", "發火開關", "馬達本體", "搭鐵"], "exp": "起動馬達電磁開關端子：B 接電瓶正極、S（50）接點火開關、M（C）接「馬達本體（激磁線圈）」。"}, {"id": 125, "ans": 2, "stem": "發火開關上標有 IG 字頭是接", "options": ["電瓶", "發火線圈", "起動馬達", "室內燈開關"], "exp": "點火（發火）開關端子代號：B 接電瓶、ST 接起動馬達、ACC 接附屬電器、IG（Ignition）接「發火線圈（點火系統）」。"}, {"id": 126, "ans": 1, "stem": "進氣行程時，進氣門必須早開晚關目的是", "options": ["使混合氣充分進入汽缸", "減少混合氣進入", "使點火提前", "使點火延後"], "exp": "進氣門早開晚關利用進氣氣流的慣性效應，能延長有效進氣時間，「使混合氣充分進入汽缸」，提升容積效率。"}, {"id": 127, "ans": 3, "stem": "氣門導管油封應該裝在什麼地方", "options": ["氣門頭下面", "氣門彈簧座圈裡面", "氣門導管上方", "鎖扣上方"], "exp": "氣門導管油封套裝在「氣門導管上方」，用以刮除氣門桿上多餘機油，防止機油沿導管滲入燃燒室造成燒機油。"}, {"id": 128, "ans": 4, "stem": "冷卻系中之節溫器，在台灣", "options": ["可以拆除不用", "用與不用均可", "必須拆除", "必須使用"], "exp": "即使台灣氣候溫暖，冷卻系統的節溫器仍「必須使用」，以確保冷車能快速暖車並維持引擎在最佳工作溫度，拆除會導致耗油與加速磨損。"}, {"id": 129, "ans": 4, "stem": "在汽車電系元件中，圖示的“15＂符號意義為", "options": ["15V", "15W", "15Ω", "15A"], "blockImg": "p9_Image50", "exp": "圖中為汽車常見插片式保險絲，上方印製的數字「15」代表其額定熔斷電流容量為「15A（15 安培）」。"}, {"id": 130, "ans": 3, "stem": "節溫器上的鉤閥", "options": ["無方向性", "必須向下裝", "是排放汽缸蓋水套內的空氣用", "排放水箱內的空氣用"], "exp": "節溫器法蘭盤上的小擺動閥（鉤閥／Jiggle Pin）安裝時應朝上，功用為加注冷卻水時「排放汽缸蓋水套內的空氣用」。"}, {"id": 131, "ans": 3, "stem": "白金閉角過大有什麼害處？", "options": ["白金點加速磨損", "電容器容易燒壞", "點火線圈發燙燒壞", "點火時間過早"], "exp": "白金閉角過大代表白金閉合時間過長（間隙過小），初級線圈通電時間拉長、電流累積發熱，易造成「點火線圈發燙燒壞」。"}, {"id": 132, "ans": 3, "stem": "有關碟式油壓煞車，何者敘述錯誤？", "options": ["煞車油要定期保養", "添加煞車油應保持貯油箱在上、下限之間", "煞車總泵內進油孔較出油孔小", "碟式煞車是利用液體可以傳輸動力原理"], "exp": "煞車總泵內進油孔（補償孔／補油孔）通常較大以利快速補油，回油孔（平衡孔）較小；選項 (3)「進油孔較出油孔小」敘述錯誤。"}, {"id": 133, "ans": 3, "stem": "電瓶本體印有 12V5AH 則 12V 是表示", "options": ["電瓶電容量", "廠商代號", "電瓶電壓", "電瓶極性"], "exp": "電瓶規格 12V 5AH 中，「12V」表示「電瓶額定電壓」為 12 伏特，「5AH」表示電瓶電容量為 5 安培小時。"}, {"id": 134, "ans": 1, "stem": "下列哪一項是屬於汽車發電機的規格", "options": ["12V 70A", "70V 12A", "12Ω 70A", "70Ω 12A"], "exp": "一般小客車交流發電機額定輸出電壓為 12V（實際充電約 13.8～14.5V），輸出電流約數十安培，故「12V 70A」為發電機規格。"}, {"id": 135, "ans": 3, "stem": "「DOT4」為哪一種油品之規範？", "options": ["機油", "黃油", "煞車油", "自動變速箱油"], "exp": "美國運輸部制定的「DOT3、DOT4、DOT5」為「煞車油」的沸點與性能等級規範。"}, {"id": 136, "ans": 3, "stem": "傳動軸製成空心的主要目的", "options": ["轉速較快", "比較堅固", "能承受較大扭力", "容易固定"], "exp": "依據材料力學，相同重量下空心圓管比實心軸具有更大的極慣性矩與抗扭強度，故傳動軸製成空心可減輕重量並「能承受較大扭力」。"}, {"id": 137, "ans": 1, "stem": "現代一般乘用車每隔若干 km 實施定期保養", "options": ["10000", "20000", "30000", "40000 km"], "exp": "現代一般乘用車依原廠保養規範，多為每隔「10000 km」（或每半年／一年）實施一次標準定期保養。"}, {"id": 138, "ans": 4, "stem": "有關壓力式水箱蓋，何者敘述錯誤？", "options": ["壓力高於標準，則壓力活門打開", "壓力低於標準則真空活門開啟", "可以提高冷卻效率，減少冷卻水流失", "可以降低水的沸點"], "exp": "壓力式水箱蓋可提高冷卻系統內部壓力，其目的是「提高水的沸點」（約可升至 110～125℃）以防沸騰，而非降低沸點，故選項 (4) 錯誤。"}, {"id": 139, "ans": 2, "stem": "機器腳踏車電瓶規格為 12V4AH，可用（　）來充電 10 小時。", "options": ["4A", "0.4A", "0.2A", "2A"], "exp": "標準慢速充電電流為電瓶容量的 1/10：4AH × (1/10) =「0.4A」，充電約 10 小時即可充滿。"}, {"id": 140, "ans": 4, "stem": "有關 V 型皮帶無段自動變速，何者敘述錯誤？", "options": ["皮帶上不可沾油", "前驅動盤內有 6 個滾子（roller）", "滾子（roller）是受到引擎離心力的作動，帶動驅動盤", "皮帶安裝時沒有方向性可言"], "exp": "機車 CVT 的 V 型皮帶多有規定運轉方向（皮帶背面印有箭頭標示），安裝時必須依箭頭方向裝設，故選項 (4)「沒有方向性可言」錯誤。"}, {"id": 141, "ans": 1, "stem": "汽油噴射引擎水溫感知器之作用，當引擎溫度低時，會使", "options": ["噴油量增加", "噴油量減少", "進氣量增加", "進氣量減少"], "exp": "當引擎水溫低（冷車）時汽油霧化不易，水溫感知器會回報低溫信號給電腦，使「噴油量增加」以利冷車順利起動與暖車。"}, {"id": 142, "ans": 1, "stem": "標示 100/90-16 54S 之機器腳踏車外胎，其 90 係指", "options": ["高寬比", "輪胎寬度", "輪圈直徑", "輪胎胎壓"], "exp": "輪胎規格 100/90-16 54S 中：100 為胎寬（mm）、「90」為「高寬比（扁平比 90%）」、16 為輪圈直徑（英吋）。"}, {"id": 143, "ans": 3, "stem": "變速齒輪中主軸齒數與副軸齒數之比，稱為", "options": ["扭力比", "高寬比", "齒數比", "混合比"], "exp": "變速箱內從動齒輪與主動齒輪（或主副軸齒輪）的齒數比例稱為「齒數比（齒輪比）」。"}, {"id": 144, "ans": 1, "stem": "用以標示消防設備、器具、危險、停止及禁止，其顏色的標誌為", "options": ["紅色", "黃色", "綠色", "藍色"], "exp": "依工場安全衛生顏色標誌規定，「紅色」用以標示消防設備、器具、危險、停止及禁止事項。"}, {"id": 145, "ans": 2, "stem": "氣門腳間隙增大，氣門關閉時間會", "options": ["延遲", "提早", "不變", "關不緊"], "exp": "氣門腳間隙過大時，凸輪須多轉一段角度才頂開氣門（晚開），且回程較早脫離（早關），故氣門關閉時間會「提早」。"}, {"id": 146, "ans": 3, "stem": "離心力提前點火機構，當引擎轉速愈快時", "options": ["火星塞間隙愈小", "火星塞間隙愈大", "點火正時愈早", "點火正時愈晚"], "exp": "引擎轉速愈快，混合氣可燃燒的時間愈短，離心力提前點火機構會將點火時間往前拉，使「點火正時愈早」。"}, {"id": 147, "ans": 4, "stem": "一般轎車手煞車通常是採用", "options": ["油壓", "氣壓", "真空", "機械制動裝置"], "exp": "一般轎車傳統手煞車係透過鋼索拉動後輪煞車蹄片或卡鉗，屬於純「機械制動裝置」（不依賴液壓或氣壓以利長期駐車）。"}, {"id": 148, "ans": 2, "stem": "組合引擎時，下列何項一定要換新？", "options": ["螺絲", "墊片及油封", "墊圈", "螺帽"], "exp": "拆解重新組合引擎時，拆過的「墊片及油封」已受壓變形老化，為避免滲油漏氣漏水，組裝時一律「一定要換新」。"}, {"id": 149, "ans": 2, "stem": "三用電錶測量車上電路電壓時，選擇開關應置於（　）的位置。", "options": ["ACV", "DCV", "DCmA", "R×K"], "exp": "汽車電系採用 12V（或 24V）直流電，以三用電錶測量車上電路電壓時，選擇開關應置於「DCV（直流電壓）」檔位。"}, {"id": 150, "ans": 2, "stem": "怎樣可以知道是 12 伏特的電瓶", "options": ["有 3 個分電池", "有 6 個分電池", "有 12 個分電池", "有 4 個分電池"], "exp": "鉛酸電瓶單一分電池的標準電壓為 2 伏特，因此 12 伏特電瓶內部串聯了「6 個分電池」（6 × 2V = 12V）。"}, {"id": 151, "ans": 4, "stem": "引擎外殼有突起之鰭片，其主要功能為", "options": ["美觀", "避免外力直接撞擊引擎本體", "避震", "散熱"], "exp": "氣冷式引擎汽缸外殼設計多片突出的散熱「鰭片」，用以大幅增加與空氣接觸的表面積，主要功能為「散熱」。"}, {"id": 152, "ans": 2, "stem": "雙氣缸二行程汽油引擎，曲軸旋轉 360 度，則產生動力次數為", "options": ["一次", "二次", "三次", "四次"], "exp": "二行程引擎曲軸每轉 360°（1 轉）每缸即產生 1 次動力；雙氣缸二行程引擎曲軸轉 360° 合計產生「二次」動力。"}, {"id": 153, "ans": 2, "stem": "電瓶電壓太低時", "options": ["跳火電壓會降低", "能供電壓會降低", "跳火電壓會升高", "能供電壓會升高"], "exp": "點火線圈產生的最高輸出電壓稱為「能供電壓」，當電瓶電源電壓太低時初級電流減小，會使「能供電壓會降低」。"}, {"id": 154, "ans": 1, "stem": "麥花臣式獨立懸吊系統，一般使用於", "options": ["小型車", "中型車", "大型車", "各型車均有使用"], "exp": "麥花臣式（MacPherson Strut）獨立懸吊結構簡單、體積小、成本低且能騰出較大引擎室空間，最廣泛使用於「小型車」前懸吊。"}, {"id": 155, "ans": 4, "stem": "萬向接頭之十字軸與軸承換新時", "options": ["只需換十字軸", "只需換軸承", "任意更換其中一件", "兩者同時更換"], "exp": "萬向接頭的十字軸與滾針軸承為配對磨耗零件，更換新品時務必「兩者同時更換」，以確保間隙正常與使用壽命。"}, {"id": 156, "ans": 2, "stem": "變速箱換檔困難的原因可能是", "options": ["煞車咬死", "離合器故障", "離合器片磨損", "齒輪油不足"], "exp": "若「離合器故障」（如切離不完全），變速箱輸入軸仍在旋轉無法與引擎徹底分離，會造成排檔齒輪打齒而「換檔困難」。"}, {"id": 157, "ans": 4, "stem": "相同電壓下若將電阻減少則電流就", "options": ["與電阻一樣", "變小", "不變", "變大"], "exp": "依據歐姆定律 I = V / R，在相同電壓下將電阻減少，流過的電流就會「變大」。"}, {"id": 158, "ans": 4, "stem": "碟式煞車中，煞車片和煞車圓盤的間隙調整，是靠", "options": ["煞車踏板的回拉彈簧", "總泵內主彈簧", "總泵內煞車皮碗彈力", "分泵活塞的油封回彈力"], "exp": "碟式煞車沒有回拉彈簧，放開煞車後係依靠「分泵活塞的方形油封回彈力」將活塞微微拉回，自動維持固定微小間隙。"}, {"id": 159, "ans": 4, "stem": "下列何者不是轉向把手歪斜一邊不能直行之原因？", "options": ["前左、右避震器不均勻", "前叉彎曲", "前輪胎偏歪", "煞車來令片磨損"], "exp": "避震器不均、前叉彎曲或前輪胎偏歪都會造成車輛跑偏；「煞車來令片磨損」影響煞車效能，並非造成轉向把手歪斜不能直行的原因。"}, {"id": 160, "ans": 4, "stem": "使用電壓錶測量汽車電路燈泡後的搭鐵線，如測得電壓為 12V 則表示", "options": ["電壓錶故障", "燈泡燒掉", "燈泡電路短路", "燈泡搭鐵線接觸不良或斷路"], "exp": "正常搭鐵線電壓應趨近 0V；若測得燈泡後的搭鐵線有 12V 電壓，表示電流流過燈絲後被阻斷無法回流搭鐵，即「燈泡搭鐵線接觸不良或斷路」。"}, {"id": 161, "ans": 2, "stem": "四行程引擎機油消耗太快最大原因是", "options": ["氣門磨損", "活塞環磨損", "汽缸壓力過高", "曲軸磨損"], "exp": "四行程引擎機油異常快速消耗（吃機油），最常見的主因是「活塞環磨損」（刮油不良或氣密不佳）使機油竄入燃燒室燒掉。"}, {"id": 162, "ans": 2, "stem": "機器腳踏車四行程引擎進氣行程時吸入汽缸內的為", "options": ["純空氣", "混合氣", "汽油", "機油＋混合氣"], "exp": "四行程汽油機車在進氣行程中，空氣經化油器或進氣歧管與噴出汽油混合成「混合氣」吸入汽缸（二行程才會混入機油）。"}, {"id": 163, "ans": 1, "stem": "輪胎轉動時，與地面相接的部份是", "options": ["胎面", "胎體", "胎環", "胎輪"], "exp": "輪胎滾動時直接與路面接觸、刻有花紋提供抓地與排水功能的橡膠層稱為「胎面（Tread）」。"}, {"id": 164, "ans": 3, "stem": "汽油引擎使用較低辛烷值的汽油時，則須", "options": ["降低混合比", "使點火時間提前", "使點火時間延後", "提高混合比"], "exp": "使用較低辛烷值汽油時抗爆震能力較弱，為避免發生爆震敲缸，須適當「使點火時間延後」。"}, {"id": 165, "ans": 2, "stem": "引擎排氣量為 700 cc，燃燒室容積為 100 cc，則引擎壓縮比為", "options": ["7：1", "8：1", "9：1", "10：1"], "exp": "壓縮比 = (排氣量 + 燃燒室容積) / 燃燒室容積 = (700 + 100) / 100 = 800 / 100 =「8：1」。"}, {"id": 166, "ans": 2, "stem": "壓縮比低之引擎，使用高辛烷值汽油時", "options": ["增加引擎動力", "燃燒溫度增高", "馬力較大", "較省油"], "exp": "低壓縮比引擎誤用過高辛烷值汽油時，因高辛烷值汽油燃燒速度較慢、滯燃期長，易產生後燃現象導致「燃燒溫度增高」且不省油。"}, {"id": 167, "ans": 1, "stem": "機器腳踏車發電機發出的電流為交流電，經由整流器整流為直流電，貯存於", "options": ["電瓶", "高壓線圈", "電容器", "點火線圈"], "exp": "機車交流發電機發出交流電，經整流穩壓器轉換為直流電後，送至「電瓶」貯存並供應全車直流電系使用。"}, {"id": 168, "ans": 2, "stem": "引擎運轉中，儀錶板之機油燈亮起，表示", "options": ["機油壓力太高", "機油壓力太低", "機油泵送油量太多", "主油道阻塞"], "exp": "引擎正常運轉時儀錶板紅色機油壓力警示燈應熄滅；若運轉中亮起，代表潤滑系統「機油壓力太低」，應立即熄火檢查以免縮缸。"}, {"id": 169, "ans": 2, "stem": "造成引擎過熱最可能原因為", "options": ["混合氣太濃", "風扇皮帶過鬆", "風扇皮帶太緊", "節溫器未裝"], "exp": "「風扇皮帶過鬆」會造成皮帶打滑，使水泵浦與冷卻風扇轉速不足、散熱不良，是最常見造成引擎過熱的原因之一。"}, {"id": 170, "ans": 2, "stem": "一般機器腳踏車檢查汽門正時，其活塞應位於", "options": ["進氣行程上死點", "壓縮行程上死點", "排氣行程上死點", "動力行程下死點"], "exp": "檢查四行程引擎汽門正時記號（或調整汽門間隙）時，活塞應轉至「壓縮行程上死點」（此時進、排氣門皆處於完全關閉狀態）。"}, {"id": 171, "ans": 4, "stem": "目前機器腳踏車空氣濾清器的型式，下列敘述何者錯誤？", "options": ["海綿溼式", "紙質半溼式", "紙質半溼式加上海綿", "塑膠質乾式"], "exp": "機車常見空氣濾清器有海綿溼式、紙質乾式、紙質半溼式（黏性紙質）等，並無「塑膠質乾式」，故選項 (4) 錯誤。"}, {"id": 172, "ans": 2, "stem": "油尺上之「L」刻劃代表", "options": ["油滿", "油量最低限度", "油量適中", "油量上限"], "exp": "機油尺上「F（Full）」或「H」代表油量上限，「L（Low）」刻劃則代表「油量最低限度」，油面應保持在 L 與 F 之間。"}, {"id": 173, "ans": 2, "stem": "輪胎胎紋之溝槽，所具有之功能，下列何者錯誤？", "options": ["增加摩擦力", "平衡作用", "促進散熱", "雨天可促進排水"], "exp": "輪胎胎紋溝槽主要功能為排水防打滑、增加摩擦力、散熱及降低噪音，並不具備「平衡作用」（輪胎平衡須靠配重鉛塊調整）。"}, {"id": 174, "ans": 2, "stem": "氣門彈簧各圈間的距離常不相同，其目的是", "options": ["使彈簧力量更大", "使彈簧不容易發生諧和震動", "使彈簧的長度合規定", "美觀"], "exp": "將氣門彈簧製成不等節距（各圈間距不同），可改變彈簧自然振動頻率，使彈簧在高速往復運動時「不容易發生諧和震動」。"}, {"id": 175, "ans": 2, "stem": "四行程引擎活塞壓縮環的主要功用是", "options": ["阻止機油上昇", "增加壓縮壓力", "使汽缸壁得到適當的油潤滑", "防止汽缸過熱，增加冷卻效果"], "exp": "四行程引擎活塞上方通常有兩道「壓縮環」（氣環），主要功用為密封汽缸防止燃氣下漏並「增加壓縮壓力」（最下方油環才負責刮油）。"}, {"id": 176, "ans": 1, "stem": "皮膚沾到電解液，應用什麼溶液清洗較好？", "options": ["小蘇打水", "醋", "酒精", "汽油"], "exp": "電瓶電解液為稀硫酸（強酸），皮膚不慎沾到時應先大量清水沖洗並以弱鹼性的「小蘇打水（碳酸氫鈉溶液）」中和清洗。"}, {"id": 177, "ans": 4, "stem": "採用濕紙式的空氣濾清器，保養時應", "options": ["用壓縮空氣從濾件內側向外側吹出", "用壓縮空氣從濾件外側向內側吹入", "先用汽油將灰塵洗淨再用壓縮機吹乾", "依規定不能用壓縮空氣吹"], "exp": "黏性濕紙式空氣濾清器濾紙表面含有黏油，若用壓縮空氣吹會破壞濾紙纖維與油膜層，故「依規定不能用壓縮空氣吹」，髒汙時應直接更換新品。"}, {"id": 178, "ans": 1, "stem": "潤滑油標示為 15W50 時，是根據何者的規定？", "options": ["SAE 美國汽車工程協會", "CNS 中國國家標準", "API 美國石油協會", "ACEA 歐洲汽車製造協會"], "exp": "機油黏度標示如 15W50、10W40 係依據「SAE（美國汽車工程協會）」制定的黏度規範（API 則為品質等級規範）。"}, {"id": 179, "ans": 2, "stem": "手排車離合器來令片磨損會發生", "options": ["離合器咬住", "離合器打滑", "跳檔", "煞車單邊"], "exp": "手排車離合器來令片磨損變薄後壓緊力不足，踩油門加速時引擎轉速拉高但車速提不起來，會發生「離合器打滑」。"}, {"id": 180, "ans": 2, "stem": "將兩個電壓和電容量都相同的電瓶串聯時", "options": ["電壓不變，容量加倍", "電壓加倍，容量不變", "電壓、容量均不變", "電壓、容量均加倍"], "exp": "將兩個相同規格的電瓶串聯時，總電壓相加而電容量維持不變，即「電壓加倍，容量不變」。"}, {"id": 181, "ans": 4, "stem": "下圖電器符號為", "options": ["線圈", "電瓶", "保險絲", "電阻器"], "blockImg": "p12_Image57", "exp": "圖中鋸齒狀折線符號在汽車與電子電路圖中代表固定式「電阻器」。"}, {"id": 182, "ans": 1, "stem": "下列何者是曲軸箱機油易被沖淡之可能原因？", "options": ["使用低揮發性汽油", "使用高揮發性汽油", "汽油比重太輕", "汽油比重太低"], "exp": "「使用低揮發性汽油」時汽油不易完全霧化汽化，部分液態汽油會沿汽缸壁滲漏至油底殼，導致曲軸箱機油被汽油沖淡稀釋。"}, {"id": 183, "ans": 2, "stem": "若 L E D（發光二極體）燈組中，有一顆 L E D 壞掉，其餘的 L E D 仍然會亮，則下列敘述何者正確？", "options": ["LED 間為串聯", "LED 間為並聯", "L E D 間為串、並聯", "LED 間為裝有電感保護"], "exp": "並聯電路各支路獨立供電，因此一顆 LED 燒毀斷路時其餘 LED 仍可正常點亮，代表「LED 間為並聯」。"}, {"id": 184, "ans": 3, "stem": "踩下煞車踏板會有跳動現象，主要原因是", "options": ["煞車來令磨損", "煞車油管中有空氣", "煞車鼓失圓", "煞車油太多"], "exp": "踩煞車時若感覺踏板有規律上下跳動（或方向盤抖動），主要原因是「煞車鼓失圓」（或碟盤變形翹曲）所致。"}, {"id": 185, "ans": 2, "stem": "拆裝螺絲時，應以下列何者列為最優先使用？", "options": ["開口扳手", "梅花扳手", "棘輪扳手", "活動扳手"], "exp": "拆裝一般六角螺絲螺帽時，「梅花扳手」可全面咬合六個邊角、受力均勻且不易滑脫傷角，應列為最優先使用。"}, {"id": 186, "ans": 3, "stem": "使用塑膠量絲測量連桿軸承間隙時，軸承蓋（　）鎖緊。", "options": ["依規定扭力加 10％", "任意", "需要依規定扭力", "不需要依規定扭力"], "exp": "使用塑膠量絲（Plastigage）測量連桿軸承油膜間隙時，必須將軸承蓋「需要依規定扭力」鎖緊（且不可轉動曲軸），才能準確壓扁量絲讀出間隙。"}, {"id": 187, "ans": 2, "stem": "下列何項不符合工作安全規則？", "options": ["穿著安全鞋", "以千斤頂頂高汽車前端，即可進入車底下工作", "人員站立在車底下工作時應戴護帽", "手工具使用後放在工具架上或工具箱內"], "exp": "千斤頂僅供頂升車輛之用，絕對不可單靠千斤頂支撐就鑽入車底工作，必須放妥安全頂車架（馬椅）才可進入，故選項 (2) 嚴重違反安全規則。"}, {"id": 188, "ans": 2, "stem": "扭力扳手", "options": ["可用於拆卸螺絲", "專用於鎖緊螺絲", "可用於拆卸和鎖緊螺絲", "專用於拆卸一般扳手扭不動之螺絲"], "exp": "「扭力扳手」屬於精密量測緊固工具，「專用於鎖緊螺絲」至規定扭力值，不可拿來拆卸緊死或生鏽的螺絲以免損壞內部精密機構。"}, {"id": 189, "ans": 3, "stem": "電瓶容量的單位為", "options": ["kw", "A", "AH", "R"], "exp": "電瓶電容量係以放電電流（安培 A）乘以放電時間（小時 H）表示，單位為「AH（安培小時）」。"}, {"id": 190, "ans": 4, "stem": "有關汽缸，下列敘述何者錯誤？", "options": ["汽缸套通常用鑄鐵製成", "汽缸新品時，汽缸壁有網狀細花紋", "汽缸是正圓形", "汽缸與活塞組合時，汽缸內用棉布沾機油潤滑"], "exp": "組合活塞與汽缸時，應直接以清潔手指或油壺塗抹乾淨機油潤滑，不可使用「棉布」沾機油擦拭以免殘留棉絮纖維刮傷缸壁或堵塞油道，故選項 (4) 錯誤。"}, {"id": 191, "ans": 1, "stem": "單缸四行程引擎，曲軸旋轉二轉進氣門共開啟", "options": ["1 次", "2 次", "3次", "4 次"], "exp": "四行程引擎完成一次進、壓、動、排工作循環需曲軸旋轉 2 轉（720°），在此期間單缸進氣門共開啟「1 次」。"}, {"id": 192, "ans": 3, "stem": "可能造成汽油引擎爆震之原因為", "options": ["進氣壓力低", "壓縮壓力低", "點火時間過早", "混合氣過濃"], "exp": "「點火時間過早」會使混合氣在活塞到達上死點前即產生過高燃燒壓力與高溫，極易引發末端混合氣自燃造成引擎「爆震」。"}, {"id": 193, "ans": 3, "stem": "以內轉子驅動外轉子的機油泵，若內轉子有 4 齒時，則外轉子應有", "options": ["3", "4", "5", "6 齒"], "exp": "轉子式機油泵設計結構中，外轉子的齒槽數永遠比內轉子多 1 齒（才能形成偏心容積變化泵油），故內轉子 4 齒時外轉子應有「5 齒」。"}, {"id": 194, "ans": 3, "stem": "引擎水箱電動風扇之作用，是由何者控制", "options": ["水泵之壓力", "節溫器", "水溫感知器", "水箱壓力"], "exp": "現代引擎水箱電動散熱風扇由裝設於水道或水箱上的「水溫感知器（或溫控開關）」偵測冷卻液溫度來控制啟閉。"}, {"id": 195, "ans": 2, "stem": "水箱經常發現接縫處迸裂漏水，可能的原因為", "options": ["水泵打水壓力太高", "壓力蓋損壞", "水套堵塞", "節溫器不能打開"], "exp": "若水箱「壓力蓋損壞」（壓力活門卡死無法洩壓），冷卻系統內部壓力過高無處宣洩，常導致水箱接縫處迸裂漏水。"}, {"id": 196, "ans": 4, "stem": "引擎軸承磨損可由下列何種現象判斷？", "options": ["引擎停轉", "油壓過高", "引擎過熱", "機油壓力過低"], "exp": "引擎主軸承或連桿軸承磨損後油膜間隙變大，壓力機油大量洩漏回油底殼，最明顯的判斷現象為「機油壓力過低」。"}, {"id": 197, "ans": 1, "stem": "將火星塞拆下後，量汽缸壓縮壓力，化油器的節氣門位置應在（　）位置。", "options": ["全開", "全關", "半開", "自然開"], "exp": "量測汽缸壓縮壓力時須讓大量空氣順暢進入汽缸才能測得真實最高壓力，故油門（化油器節氣門）應置於「全開」位置。"}, {"id": 198, "ans": 4, "stem": "一般免保養電瓶的視窗呈何種顏色表示電瓶電量不足？", "options": ["綠色", "紅色", "黑色", "透明色"], "exp": "一般免保養電瓶檢視窗顏色判讀：綠色代表電量充足正常、黑色代表電量不足需充電、「透明色（或淡黃色）」代表電解液不足／電量不足需更換（依本題庫標準答案）。"}, {"id": 199, "ans": 1, "stem": "以活動扳手扭旋螺帽時，為避免傷及手腳，應使用", "options": ["拉力", "重力", "推力", "剪刀"], "exp": "使用扳手施力時應朝向自己身體方向用「拉力」（不可用推力），萬一螺帽突然鬆開或滑脫才不致向前衝撞傷及手腳。"}, {"id": 200, "ans": 2, "stem": "{{IMG}} 記號表示", "options": ["電阻", "保險絲", "線圈", "開關"], "inlineImg": "p14_Image62", "exp": "圖中兩端點間呈現 S 型波浪曲線的電氣記號，代表過電流保護元件「保險絲（Fuse）」。"}, {"id": 201, "ans": 2, "stem": "引擎變速齒輪中，通常主軸齒輪比副軸齒輪", "options": ["大", "小", "一樣", "齒數多"], "exp": "變速箱低速檔需減速增扭，驅動端的主軸齒輪通常比被驅動的副軸齒輪「小」（齒數較少）。"}, {"id": 202, "ans": 4, "stem": "引擎運轉時氣門舉桿隨凸輪之轉動發生", "options": ["上下移動", "轉動", "停止狀態", "上下移動同時轉動"], "exp": "引擎運轉時凸輪與氣門舉桿採偏心接觸設計，推動氣門舉桿「上下移動同時轉動」，可使接觸面磨損均勻、延長使用壽命。"}, {"id": 203, "ans": 3, "stem": "化油器中能保持浮筒室油面高度的油路是", "options": ["惰轉油路", "高速油路", "浮筒油路", "起動油路"], "exp": "化油器內利用浮筒與針閥控制進油開關、維持浮筒室固定油面高度的油路稱為「浮筒油路」。"}, {"id": 204, "ans": 1, "stem": "檢查汽缸蓋不平度的量具為", "options": ["直定規、厚薄規", "千分表", "測微器", "深度規"], "exp": "檢查汽缸蓋接合面是否因過熱翹曲變形（不平度），應將「直定規」橫置於平面上，再以「厚薄規」量測縫隙。"}, {"id": 205, "ans": 4, "stem": "引擎運轉時，溫度較高之機件為", "options": ["活塞", "進氣門", "汽缸壁", "排氣門"], "exp": "引擎運轉時「排氣門」持續承受高溫廢氣直接沖刷，且無新鮮冷混合氣冷卻，是四個選項中工作溫度最高的機件。"}, {"id": 206, "ans": 2, "stem": "指針式三用電錶不用時，選擇鈕要轉到", "options": ["D C 1 0 V", "A C 5 0 0 V 或O F F 檔", "2 5 0 歐姆", "R x 1"], "exp": "指針式三用電錶使用完畢不用時，應將選擇開關轉至「AC 500V（交流電壓最高檔）或 OFF 檔」，防止下次誤測高壓燒毀電錶。"}, {"id": 207, "ans": 4, "stem": "使用塑膠量絲可測量", "options": ["汽缸失圓", "汽缸斜差", "曲軸彎曲度", "主軸承油膜間隙"], "exp": "「塑膠量絲（Plastigage）」專門用來量測連桿軸承與「主軸承油膜間隙」（汽缸失圓與斜差需用缸徑規量測）。"}, {"id": 208, "ans": 4, "stem": "檢查氣門彈簧應測量", "options": ["直角度、自由長度", "硬度、自由長度及彈力", "直角度、彈力及硬度", "自由長度、直角度及彈力"], "exp": "檢查氣門彈簧是否疲乏變形，標準三大檢測項目為：「自由長度、直角度（傾斜度）及彈力」。"}, {"id": 209, "ans": 1, "stem": "油底殼之機油呈乳白色狀表示", "options": ["滲入水分", "滲入汽油", "滲入機油", "機件嚴重磨損"], "exp": "機油本身呈琥珀色或深棕色，若油底殼機油呈現「乳白色」油水混合狀，即表示機油內「滲入水分」（冷卻水）。"}, {"id": 210, "ans": 4, "stem": "一般二行程汽油引擎之潤滑乃採用", "options": ["壓力式", "噴濺式", "撥濺壓力混合式", "汽油、機油混合式"], "exp": "一般二行程汽油引擎曲軸箱作為掃氣室不存機油，故採用「汽油、機油混合式」（預混或分離噴合式）潤滑內部機件。"}, {"id": 211, "ans": 1, "stem": "壓力式冷卻系統由（　）來提升冷卻系統的壓力。", "options": ["水箱蓋", "水箱", "水泵", "節溫器"], "exp": "壓力式冷卻系統係藉由「水箱蓋」內的彈簧壓力活門密閉系統來提升冷卻水壓力，進而提高沸點。"}, {"id": 212, "ans": 3, "stem": "具有產生混合比回饋控制作用信號之感知器是", "options": ["引擎水溫感知器", "車速感知器", "含氧感知器", "空氣流量計"], "exp": "「含氧感知器（O₂ Sensor）」裝於排氣管上偵測廢氣含氧量，持續回傳信號給電腦進行閉迴路「混合比回饋控制」。"}, {"id": 213, "ans": 1, "stem": "消防系統中何者屬固定式消防設備", "options": ["消防泵", "消防車", "乾粉滅火裝置", "手提式滅火器"], "exp": "「消防泵」（配合室內消防栓與管路）固定安裝於建築物機房內，屬於「固定式消防設備」；消防車與手提滅火器屬移動式。"}, {"id": 214, "ans": 1, "stem": "汽油噴射引擎噴油嘴之噴油時間通常是以何者為單位？", "options": ["ms", "μs", "ks", "ns"], "exp": "汽油噴射引擎噴油嘴每次開啟噴油的通電時間（脈寬）通常約為 2～15 毫秒，故以「ms（毫秒，10⁻³ 秒）」為單位。"}, {"id": 215, "ans": 4, "stem": "以下何者不由電瓶供應產生作動", "options": ["喇叭", "方向燈", "煞車燈", "AC 式照明燈"], "exp": "喇叭、方向燈與煞車燈皆由電瓶直流電供電；早期機車「AC 式照明燈（大燈）」係由發電機交流線圈直接供電，不由電瓶供應。"}, {"id": 216, "ans": 1, "stem": "使用汽缸壓縮壓力錶檢查引擎壓縮壓力時", "options": ["應拆除全部火星塞", "僅須拆除欲測量汽缸之火星塞", "毋須拆除火星塞", "將汽缸壓力錶接於火星塞上"], "exp": "量測汽缸壓縮壓力時「應拆除全部火星塞」，以減少其餘各缸壓縮阻力，讓起動馬達能以穩定正常轉速帶動引擎測得準確壓力。"}, {"id": 217, "ans": 2, "stem": "較容易產生爆震的汽油是", "options": ["高辛烷值汽油", "低辛烷值汽油", "中辛烷值汽油", "低十六烷值汽油"], "exp": "辛烷值愈低代表抗自燃能力愈差，故「低辛烷值汽油」較容易在高溫高壓下自燃產生爆震。"}, {"id": 218, "ans": 2, "stem": "直列式 6 缸汽油引擎的曲軸，其曲軸銷平面的相隔角度是", "options": ["180°", "120°", "90°", "60°"], "exp": "直列式 6 缸四行程引擎點火間隔 = 720° / 6 = 120°，其曲軸銷分布於三個平面上，彼此相隔角度為「120°」。"}, {"id": 219, "ans": 3, "stem": "引擎冷卻系統中，冷卻液旁通道之主要功用為", "options": ["避免水泵壓力太大而損壞", "避免水管壓力太大而破裂", "在節溫器關閉時，讓冷卻液在引擎內流動", "避免水箱破裂"], "exp": "冷車啟動節溫器尚未開啟時，「冷卻液旁通道」讓冷卻液在引擎水套與水泵間進行小循環流動，使引擎均勻快速暖車並避免局部過熱。"}, {"id": 220, "ans": 4, "stem": "機油壓力過高會使", "options": ["引擎潤滑效果更好", "機油黏度增加", "機油消耗量減少", "機油溫度昇高"], "exp": "機油壓力過高會使潤滑系統循環阻力增加、機油高速通過狹窄間隙與洩壓閥摩擦生熱，反而導致「機油溫度昇高」並增加油封漏油風險。"}, {"id": 221, "ans": 2, "stem": "汽車室內燈開關裝於", "options": ["室內燈泡前", "室內燈泡後", "車門開關後", "保險絲後，室內燈前"], "exp": "汽車室內燈多採「搭鐵控制（負極控制）」，電流經保險絲、室內燈泡後再經門邊開關搭鐵，故室內燈開關裝於「室內燈泡後」。"}, {"id": 222, "ans": 2, "stem": "除了潤滑引擎機件及作為冷卻劑外，機油還必須", "options": ["增加活塞環與汽缸間隙，使阻力更低", "幫助活塞環與汽缸之氣密，減少漏氣", "較不會產生爆震", "容易蒸發，引擎溫度較低"], "exp": "機油五大功用為潤滑、冷卻、清潔、防鏽以及「氣密（幫助活塞環與汽缸壁間的氣密，減少燃氣漏氣）」。"}, {"id": 223, "ans": 2, "stem": "離合器的功用是駕駛者按所需的路況，將引擎動力與變速箱（　）的裝置。", "options": ["分離", "分離及接合", "停止", "接合"], "exp": "離合器的核心功用即為依駕駛者換檔與起步需求，平順控制引擎動力與變速箱之間的「分離及接合」。"}, {"id": 224, "ans": 2, "stem": "汽油引擎排氣管放炮的原因是", "options": ["混合氣過稀", "混合氣過濃", "點火太早", "漏氣"], "exp": "當「混合氣過濃」時部分未燃燒的油氣排入高溫排氣管，遇熱後在排氣管內發生二次爆燃，即造成「排氣管放炮」。"}, {"id": 225, "ans": 1, "stem": "點火太早會發生", "options": ["引擎爆震", "空燃比提升", "引擎過冷", "引擎廢氣減少"], "exp": "「點火太早」會使燃燒壓力在活塞尚未達上死點前即急遽上升，產生劇烈金屬敲擊聲，即「引擎爆震」。"}, {"id": 226, "ans": 3, "stem": "氣門重疊之主要功用為", "options": ["防止氣門燒毀", "怠速較為穩定", "增加容積效率", "容易起動"], "exp": "排氣行程末期與進氣行程初期進排氣門同時開啟的現象稱為「氣門重疊」，可利用排氣慣性幫助掃淨廢氣並吸入更多新鮮混合氣，主要功用為「增加容積效率」。"}, {"id": 227, "ans": 3, "stem": "SOHC 引擎，其首字英文字“S\"是表示", "options": ["Simple", "Sample", "Single", "Sensor"], "exp": "SOHC 為「Single Overhead Camshaft（單頂置凸輪軸）」縮寫，首字 S 代表「Single」。"}, {"id": 228, "ans": 4, "stem": "汽車定期保養表中服務代號為「C」表示機件需要", "options": ["更換", "調整", "檢查", "清潔"], "exp": "汽車定期保養表常用英文代號：I = 檢查（Inspect）、A = 調整（Adjust）、R = 更換（Replace）、C =「清潔（Clean）」。"}, {"id": 229, "ans": 3, "stem": "電瓶充電時，充電電壓應", "options": ["低於電瓶電壓", "等於電瓶電壓", "高於電瓶電壓", "高於發電機電壓"], "exp": "電瓶充電時必須克服電瓶本身的反電動勢才能將電流充入電瓶，因此充電電壓必須「高於電瓶電壓」（如 12V 電瓶充電電壓約 14V）。"}, {"id": 230, "ans": 2, "stem": "下列哪一項操作，不須引擎到達正常工作溫度？", "options": ["更換機油", "更換冷卻水", "慢車調整", "更換 ATF"], "exp": "更換機油、ATF 與調整慢車皆須熱車至工作溫度以利舊油流出或穩態調整；唯獨「更換冷卻水」須在冷車時操作以免高壓滾水噴濺燙傷。"}, {"id": 231, "ans": 3, "stem": "一般煞車油", "options": ["可以以酒精長期取代", "不會沸騰", "不同廠牌，不可混合使用", "不會侵蝕油漆表面"], "exp": "不同廠牌或等級的煞車油化學配方與添加劑可能不相容，混合後易產生沉澱或腐蝕橡膠皮碗，故「不同廠牌，不可混合使用」。"}, {"id": 232, "ans": 2, "stem": "空氣濾清器堵塞時會造成汽油引擎", "options": ["怠速過快", "排氣管放炮", "增加馬力", "回火"], "exp": "空氣濾清器堵塞會使進氣量不足、混合氣過濃，未燃汽油進入排氣管引燃，容易造成「排氣管放炮」。"}, {"id": 233, "ans": 2, "stem": "機器腳踏車的元件被煞車油潑濺到時，需如何處置？", "options": ["乾布擦拭", "清水沖洗", "汽油清洗", "高壓空氣吹乾"], "exp": "煞車油具強烈腐蝕性會咬傷烤漆與塑膠件，但煞車油屬水溶性，若不慎潑濺到車體元件應立即以大量「清水沖洗」。"}, {"id": 234, "ans": 3, "stem": "當活塞在洛克位置時，其代表意義為", "options": ["活塞在上死點位置時", "活塞曲軸都在不動位置時", "活塞不動，但曲軸可以左右轉動約 15 度時", "活塞在下死點位置時"], "exp": "當活塞位於上死點附近、曲軸連桿成一直線的瞬間，曲軸左右小幅擺動約 15° 時活塞幾乎沒有上下位移，此現象稱為「洛克位置（Rock Position）」。"}, {"id": 235, "ans": 2, "stem": "修護手冊上規定噴射器噴射壓力為 250kPa，約相當於多少 kg/cm<sup>2<\/sup>？", "options": ["0.25", "2.5", "25", "250"], "exp": "壓力單位換算：1 kg/cm² ≈ 98.1 kPa ≈ 100 kPa，因此 250 kPa ÷ 100 ≈「2.5 kg/cm²」。"}, {"id": 236, "ans": 3, "stem": "技師甲說：「部分活塞環控制吹漏氣（Blowby）」；技師乙說：「部分活塞環控制機油消耗量」，請問何者正確？", "options": ["技師甲", "技師乙", "兩者皆對", "兩者皆錯"], "exp": "活塞上的壓縮環負責氣密控制吹漏氣（Blowby），油環則負責刮油控制機油消耗量，因此技師甲與技師乙「兩者皆對」。"}, {"id": 237, "ans": 3, "stem": "下列何者不是汽油噴射引擎量測進氣量之元件？", "options": ["進氣歧管絕對壓力感知器", "轉速感知器", "水溫感知器", "空氣流量感知器"], "exp": "進氣歧管絕對壓力感知器（MAP）、空氣流量感知器（MAF）與轉速感知器皆直接用於計算引擎進氣量；「水溫感知器」係量測引擎溫度做為噴油修正依據，非量測進氣量元件。"}, {"id": 238, "ans": 2, "stem": "有關汽油噴射引擎轉速感知器信號提供電腦（PCM）之可控制項目，下列何者錯誤？", "options": ["噴油量", "節氣門開啟度", "變速箱換檔時機", "點火提前時間"], "exp": "轉速感知器信號提供電腦控制噴油量、點火提前角與自動變速箱換檔時機；傳統拉索式「節氣門開啟度」係由駕駛者油門踏板直接控制（非轉速感知器控制項目）。"}, {"id": 239, "ans": 2, "stem": "點火順序 1-3-4-2 之四行程引擎（　）在排氣行程時，第 1 缸在動力行程。", "options": ["第 1 缸", "第 2 缸", "第 3 缸", "第 4 缸"], "exp": "四缸四行程點火順序 1-3-4-2，每缸相位差 180°：當第 1 缸在「動力」行程時，領先 180° 的「第 2 缸」正在「排氣」行程（第 3 缸壓縮、第 4 缸進氣）。"}, {"id": 240, "ans": 3, "stem": "實施安全檢查的最佳時機為何？", "options": ["即將發生危害事故時", "已經發生事故但尚無人員傷亡時", "每天開始工作之後", "工廠下班時"], "exp": "工場作業安全檢點應在開工前或「每天開始工作之後（作業初檢）」實施，以即時發現潛在危害並防範事故發生（依本題庫標準答案）。"}, {"id": 241, "ans": 1, "stem": "檢查軸承預負荷需用到的量具為彈簧秤或", "options": ["扭力扳手", "鋼皮尺", "游標卡尺", "測微器"], "exp": "測量差速器或輪轂錐形滾子軸承的「預負荷（轉動阻力矩）」，常用工具為「彈簧秤」或指針式「扭力扳手」。"}, {"id": 242, "ans": 4, "stem": "汽車電瓶極板之主要材料是", "options": ["炭", "鋁", "銻", "鉛"], "exp": "汽車最常使用的蓄電池為鉛酸電瓶，其正負極板主要材料皆以「鉛（Pb）」及其氧化物構成。"}, {"id": 243, "ans": 4, "stem": "汽油引擎正常燃燒時，產生最大動力是在下列哪一時期？", "options": ["火焰核時期", "後燃時期", "孵化時期", "繁殖時期"], "exp": "汽油引擎正常燃燒分為火焰核（滯燃）時期、火焰「繁殖（傳播）時期」與後燃時期，其中火焰迅速擴散、壓力急升產生最大動力的階段為「繁殖時期」。"}, {"id": 244, "ans": 1, "stem": "有關煞車系統下列敘述何者正確？", "options": ["其功用是將車子減速及停住", "煞車油不用定期添加", "更換煞車油管不用洩放空氣", "煞車油沾到車覆蓋時不會損傷表面"], "exp": "煞車系統核心功用即為將行駛中車輛「減速及停住」。煞車油須定期檢查更換、換油管須放空氣、煞車油沾到車漆會造成腐蝕損傷。"}, {"id": 245, "ans": 3, "stem": "一般機器腳踏車外胎強度之標示法分為", "options": ["三種", "四種", "二種", "一種"], "exp": "一般機器腳踏車外胎強度標示法分為「層數（PR，Ply Rating）」與「荷重指數（Load Index）」共「二種」。"}, {"id": 246, "ans": 4, "stem": "下列何者非機器腳踏車噴射引擎之點火系統元件？", "options": ["點火線圈", "火星塞", "曲軸位置感知器", "外電阻"], "exp": "現代噴射引擎採電腦直接控制電晶體點火線圈，已淘汰傳統白金點火系統用的「外電阻」，故選項 (4) 非噴射引擎點火元件。"}, {"id": 247, "ans": 3, "stem": "下列何者非機器腳踏車上之廢氣排放控制系統裝置？", "options": ["P.C.V.", "E.E.C.", "E.G.R.", "C.A.T.A."], "exp": "一般小排氣量機車配有曲軸箱吹漏氣回收（P.C.V.）、燃油蒸發控制（E.E.C.）與觸媒轉化器（C.A.T.A.），通常未裝設汽車常見的廢氣再循環系統「E.G.R.」。"}, {"id": 248, "ans": 4, "stem": "有關機器腳踏車車架傳動鏈條，下列何者錯誤？", "options": ["鏈節型式有直銷型與肩銷型", "傳動鏈條接頭夾的開端需與鏈條旋轉方向相反而裝入", "調整鏈條鬆弛度時螺帽兩端刻劃在相同位置的刻度", "調整鏈條鬆弛度完成，鎖緊輪軸螺帽，將舊定位銷插入即可"], "exp": "輪軸螺帽用的開口銷（定位銷）屬於一次性安全零件，拆下彎折後金屬易疲勞斷裂，重新安裝時務必「更換新品」，不可將舊定位銷插回，故選項 (4) 錯誤。"}, {"id": 249, "ans": 4, "stem": "下列何種情況，會使交流發電機輸出電壓降低？", "options": ["提高引擎的轉速", "增加磁場線圈的圈數", "減少磁場線圈的電阻", "降低磁場線圈的電流"], "exp": "交流發電機輸出電壓與轉速、磁場線圈匝數及磁場電流成正比，因此「降低磁場線圈的電流」會減弱磁場強度，使輸出電壓降低。"}, {"id": 250, "ans": 2, "stem": "汽車電線之敘述，下列何者正確？", "options": ["號數愈大，電線愈粗", "號數愈大，電線愈細", "線之粗細與號數無關", "線之粗細以顏色之不同表示之"], "exp": "汽車電線常採用美國線規（AWG）標示，其規則為「號數愈大，電線線徑愈細」（例如 AWG 18 比 AWG 12 細）。"}];
+    const IMAGE_ASSETS = {"p9_Image50": "data:image/png;base64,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", "p12_Image57": "data:image/png;base64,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", "p14_Image62": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJsAAAAoCAIAAABmXR8AAAABc0lEQVR42u2b2w7DIAxDS8T//zJ7QJqqjrLCwPHAedylrDk4mJSFlNKhqEYI4e4twuwFEe0AyYzWRK7IsglnK35plFSXnGIV0f718u7zvikV0V+9T/G7jlnVOlqT2hMwbJIw4exmWYHqaJRMOIdojgeqCeeoEkpSfnd0RlO9zOXi+PSacI7N++VS+Norr3ssVqVsc4HOwOkr07hSKml/Qx4aM5y5pHJVdTLkIcJu45zB/HADLBEXnHkg5JyOmEnk6D7wOD8ncUopvzgpw+c7WtwZuatzwQ7DXdVFaoXBCsHMkcGm6rvsYBYVKiuEXEdB9gT8EHHnzRK0r4vpeTLgdNmJOhAFQKXC6RJLeV3hdCA6r+cpnCwaHQJVOD2JAtbOncNHowNrb1GdOx9ZZXFGHVCLzQodPw5UPfSHSDgPs0ujbX89qOhSOFk0+hXhpScMs1oi6mlWhZPRGXUfYxdOUo02iVUU/4moYp39qEJEFSK6R7wART8LNvhjTEMAAAAASUVORK5CYII="};
+
+    const state = {
+      studentId: "",
+      studentName: "",
+      selectedRanges: new Set(["all"]),
+      selectedCount: 50,
+      quizQuestions: [],
+      userAnswers: {}, // quizIndex -> 1|2|3|4
+      currentIndex: 0,
+      elapsedSeconds: 0,
+      timerHandle: null,
+      submittedAt: "",
+      reviewFilter: "all",
+      rangeLabel: "全選 (1～250 題)",
+      fontXL: false
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(showToast._tid);
+      showToast._tid = setTimeout(() => t.classList.add("hidden"), 2600);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function getPoolQuestions() {
+      if (state.selectedRanges.has("all")) {
+        return QUESTION_BANK.slice();
+      }
+      const list = [];
+      for (const q of QUESTION_BANK) {
+        for (const r of state.selectedRanges) {
+          const [a, b] = r.split("-").map(Number);
+          if (q.id >= a && q.id <= b) {
+            list.push(q);
+            break;
+          }
+        }
+      }
+      return list;
+    }
+
+    function getRangeLabel() {
+      if (state.selectedRanges.has("all")) return "全選 (1～250 題)";
+      const order = ["1-50", "51-100", "101-150", "151-200", "201-250"];
+      return order.filter((r) => state.selectedRanges.has(r)).map((r) => r.replace("-", "～") + "題").join("、");
+    }
+
+    function updateSetupSummary() {
+      const pool = getPoolQuestions();
+      const poolLen = pool.length;
+      $("poolCountBadge").textContent = `目前已選範圍：${poolLen} 題`;
+
+      let drawLen = state.selectedCount === "all" ? poolLen : Math.min(Number(state.selectedCount), poolLen);
+      $("drawCountBadge").textContent = `本次將抽出：${drawLen} 題`;
+
+      if (state.selectedCount !== "all" && Number(state.selectedCount) > poolLen) {
+        $("setupHint").textContent = `⚠️ 您選擇的題數（${state.selectedCount} 題）大於目前範圍總題數（${poolLen} 題），系統將自動抽出該範圍全部 ${poolLen} 題且不重複。`;
+      } else {
+        $("setupHint").textContent = `💡 系統將從「${getRangeLabel()}」共 ${poolLen} 題中隨機抽出 ${drawLen} 題（絕不重複），並維持原始題庫 (1)(2)(3)(4) 選項順序不更動。`;
+      }
+      $("startQuizBtn").disabled = poolLen === 0;
+    }
+
+    function shuffleCopy(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildStemHtml(q) {
+      let html = q.stem;
+      if (q.inlineImg && IMAGE_ASSETS[q.inlineImg]) {
+        const imgTag = `<span class="inline-img-wrap"><img src="${IMAGE_ASSETS[q.inlineImg]}" alt="題目符號圖" /></span>`;
+        if (html.includes("{{IMG}}")) {
+          html = html.replace("{{IMG}}", imgTag);
+        } else {
+          html = html + " " + imgTag;
+        }
+      }
+      return html;
+    }
+
+    function buildMediaHtml(q) {
+      let html = "";
+      if (q.blockImg && IMAGE_ASSETS[q.blockImg]) {
+        html += `<div class="block-img-wrap"><img src="${IMAGE_ASSETS[q.blockImg]}" alt="題目附圖" /></div>`;
+      }
+      if (q.code) {
+        const escaped = q.code.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        html += `<pre class="code-block">${escaped}</pre>`;
+      }
+      return html;
+    }
+
+    function buildOptionContentHtml(q, idx) {
+      if (q.optImgs && q.optImgs[idx] && IMAGE_ASSETS[q.optImgs[idx]]) {
+        return `<span class="opt-img-box"><img src="${IMAGE_ASSETS[q.optImgs[idx]]}" alt="選項 (${idx + 1}) 圖示" /></span>`;
+      }
+      return `<span>${q.options[idx]}</span>`;
+    }
+
+    function stripHtmlToText(html) {
+      const tmp = document.createElement("div");
+      tmp.innerHTML = html.replace(/<span class="num">(.*?)<\/span><span class="den">(.*?)<\/span>/g, "($1)/($2)");
+      return (tmp.textContent || "").replace(/\s+/g, " ").trim();
+    }
+
+    function startTimer() {
+      clearInterval(state.timerHandle);
+      state.elapsedSeconds = 0;
+      $("timerBadge").textContent = "⏱ 00:00";
+      state.timerHandle = setInterval(() => {
+        state.elapsedSeconds += 1;
+        $("timerBadge").textContent = "⏱ " + formatTime(state.elapsedSeconds);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      clearInterval(state.timerHandle);
+      state.timerHandle = null;
+    }
+
+    function startQuiz(customQuestions) {
+      state.studentId = $("studentIdInput").value.trim() || "未填學號";
+      state.studentName = $("studentNameInput").value.trim() || "未填姓名";
+
+      try {
+        localStorage.setItem("pm_quiz_student_id", $("studentIdInput").value.trim());
+        localStorage.setItem("pm_quiz_student_name", $("studentNameInput").value.trim());
+      } catch (e) {}
+
+      if (customQuestions) {
+        state.quizQuestions = shuffleCopy(customQuestions);
+        state.rangeLabel = `錯題重練（${state.quizQuestions.length} 題）`;
+      } else {
+        const pool = getPoolQuestions();
+        if (pool.length === 0) {
+          showToast("請至少選擇一個出題範圍");
+          return;
+        }
+        const drawLen = state.selectedCount === "all" ? pool.length : Math.min(Number(state.selectedCount), pool.length);
+        state.quizQuestions = shuffleCopy(pool).slice(0, drawLen);
+        state.rangeLabel = getRangeLabel();
+      }
+
+      state.userAnswers = {};
+      state.currentIndex = 0;
+      $("homeView").classList.add("hidden");
+      $("resultView").classList.add("hidden");
+      $("quizView").classList.remove("hidden");
+      $("navPanel").classList.add("hidden");
+
+      $("quizStudentBadge").textContent = `👤 ${state.studentId} ${state.studentName}`;
+      startTimer();
+      renderCurrentQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderNavGrid() {
+      const grid = $("navGrid");
+      grid.innerHTML = "";
+      state.quizQuestions.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-dot";
+        if (state.userAnswers[idx]) btn.classList.add("answered");
+        if (idx === state.currentIndex) btn.classList.add("current");
+        btn.textContent = idx + 1;
+        btn.addEventListener("click", () => {
+          state.currentIndex = idx;
+          renderCurrentQuestion();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderCurrentQuestion() {
+      const total = state.quizQuestions.length;
+      const idx = state.currentIndex;
+      const q = state.quizQuestions[idx];
+      const answeredCount = Object.keys(state.userAnswers).length;
+
+      $("quizProgressBadge").textContent = `第 ${idx + 1} / ${total} 題`;
+      $("quizAnsweredBadge").textContent = `已作答 ${answeredCount} / ${total}`;
+      $("quizProgressBar").style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
+
+      $("qIndexChip").textContent = `第 ${idx + 1} 題`;
+      $("qOrigIdChip").textContent = `原題庫第 ${q.id} 題`;
+
+      const picked = state.userAnswers[idx];
+      if (picked) {
+        $("qAnsweredChip").classList.remove("hidden");
+      } else {
+        $("qAnsweredChip").classList.add("hidden");
+      }
+
+      $("qStem").innerHTML = buildStemHtml(q);
+      $("qMediaArea").innerHTML = buildMediaHtml(q);
+
+      const list = $("qOptionsList");
+      list.innerHTML = "";
+      for (let i = 0; i < 4; i++) {
+        const optNum = i + 1;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-card" + (picked === optNum ? " selected" : "");
+        btn.innerHTML = `<span class="opt-num">${optNum}</span><div style="flex:1;">${buildOptionContentHtml(q, i)}</div>`;
+        btn.addEventListener("click", () => {
+          state.userAnswers[idx] = optNum;
+          renderCurrentQuestion();
+        });
+        list.appendChild(btn);
+      }
+
+      $("prevBtn").disabled = idx === 0;
+      $("nextBtn").disabled = idx === total - 1;
+      $("nextBtn").classList.toggle("hidden", idx === total - 1);
+
+      renderNavGrid();
+    }
+
+    function openSubmitModal() {
+      const total = state.quizQuestions.length;
+      const answered = Object.keys(state.userAnswers).length;
+      const unanswered = total - answered;
+      if (unanswered > 0) {
+        $("modalTitle").textContent = "還有題目尚未作答，確定繳交嗎？";
+        $("modalMessage").textContent = `您已完成 ${answered} / ${total} 題，尚有 ${unanswered} 題未作答。繳交後將立即計算分數並顯示全部詳解。`;
+      } else {
+        $("modalTitle").textContent = "已完成全部題目！確定繳交嗎？";
+        $("modalMessage").textContent = `您已完成全部 ${total} 題，用時 ${formatTime(state.elapsedSeconds)}。繳交後將立即生成分數與完整詳解。`;
+      }
+      $("confirmModal").classList.remove("hidden");
+    }
+
+    function submitQuiz() {
+      $("confirmModal").classList.add("hidden");
+      stopTimer();
+      const now = new Date();
+      state.submittedAt = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, "0")}/${String(now.getDate()).padStart(2, "0")} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
+      state.reviewFilter = "all";
+
+      $("quizView").classList.add("hidden");
+      $("resultView").classList.remove("hidden");
+      renderResults();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function getGradingStats() {
+      const total = state.quizQuestions.length;
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+      state.quizQuestions.forEach((q, idx) => {
+        const picked = state.userAnswers[idx];
+        if (!picked) {
+          unanswered++;
+        } else if (picked === q.ans) {
+          correct++;
+        } else {
+          wrong++;
+        }
+      });
+      const score = total > 0 ? Math.round((correct / total) * 1000) / 10 : 0;
+      return { total, correct, wrong, unanswered, score };
+    }
+
+    function renderResults() {
+      const stats = getGradingStats();
+      $("scoreBig").textContent = `${stats.score} 分`;
+      $("scoreSubText").textContent = `答對 ${stats.correct} 題 ／ 答錯 ${stats.wrong} 題 ／ 未作答 ${stats.unanswered} 題（共 ${stats.total} 題）`;
+
+      $("scoreMetaChips").innerHTML = `
+        <span class="chip chip-sky">🎓 學號：${escapeHtml(state.studentId)}</span>
+        <span class="chip chip-lavender">👤 姓名：${escapeHtml(state.studentName)}</span>
+        <span class="chip chip-mint">📚 範圍：${escapeHtml(state.rangeLabel)}</span>
+        <span class="chip chip-peach">⏱ 用時：${formatTime(state.elapsedSeconds)}</span>
+        <span class="chip chip-butter">🕒 交卷：${state.submittedAt}</span>
+      `;
+
+      // Update filter button counts
+      const tabs = $("reviewFilterTabs").querySelectorAll("button");
+      tabs.forEach((btn) => {
+        const f = btn.dataset.filter;
+        btn.classList.toggle("active", f === state.reviewFilter);
+        if (f === "all") btn.textContent = `全部題目 (${stats.total})`;
+        if (f === "wrong") btn.textContent = `錯題 (${stats.wrong + stats.unanswered})`;
+        if (f === "correct") btn.textContent = `答對 (${stats.correct})`;
+        if (f === "unanswered") btn.textContent = `未作答 (${stats.unanswered})`;
+      });
+
+      $("retryWrongBtn").classList.toggle("hidden", stats.wrong + stats.unanswered === 0);
+
+      const container = $("reviewList");
+      container.innerHTML = "";
+
+      let shown = 0;
+      state.quizQuestions.forEach((q, idx) => {
+        const picked = state.userAnswers[idx] || null;
+        const isCorrect = picked === q.ans;
+        const isUnanswered = picked === null;
+
+        if (state.reviewFilter === "wrong" && isCorrect) return;
+        if (state.reviewFilter === "correct" && !isCorrect) return;
+        if (state.reviewFilter === "unanswered" && !isUnanswered) return;
+        shown++;
+
+        const card = document.createElement("div");
+        card.className = "review-card " + (isCorrect ? "is-correct" : "is-wrong");
+
+        const statusChip = isCorrect
+          ? `<span class="chip chip-mint">✅ 答對</span>`
+          : isUnanswered
+          ? `<span class="chip chip-butter">⚪ 未作答（正解：(${q.ans})）</span>`
+          : `<span class="chip chip-peach">❌ 答錯（你的答案：(${picked}) ／ 正解：(${q.ans})）</span>`;
+
+        let optsHtml = '<div class="options-list" style="gap:10px;">';
+        for (let i = 0; i < 4; i++) {
+          const optNum = i + 1;
+          let cls = "review-opt";
+          let suffix = "";
+          if (optNum === q.ans) {
+            cls += " opt-correct";
+            suffix = `<span style="margin-left:auto;font-size:0.98rem;">✔ 正確答案</span>`;
+          } else if (optNum === picked && picked !== q.ans) {
+            cls += " opt-wrong-pick";
+            suffix = `<span style="margin-left:auto;font-size:0.98rem;">✘ 你的選擇</span>`;
+          }
+          optsHtml += `
+            <div class="${cls}">
+              <span class="opt-num" style="width:36px;height:36px;font-size:1.05rem;">${optNum}</span>
+              <div style="flex:1;">${buildOptionContentHtml(q, i)}</div>
+              ${suffix}
+            </div>
+          `;
+        }
+        optsHtml += "</div>";
+
+        card.innerHTML = `
+          <div class="q-header" style="margin-bottom:14px;padding-bottom:10px;">
+            <div class="meta-chips">
+              <span class="chip chip-lavender">第 ${idx + 1} 題</span>
+              <span class="chip chip-sky">原題庫第 ${q.id} 題</span>
+            </div>
+            ${statusChip}
+          </div>
+          <div class="q-stem" style="margin-bottom:14px;">${buildStemHtml(q)}</div>
+          ${buildMediaHtml(q)}
+          ${optsHtml}
+          <div class="exp-box">
+            <strong>💡 詳解：</strong>${escapeHtml(q.exp)}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      if (shown === 0) {
+        container.innerHTML = `<div class="card" style="text-align:center;color:var(--ink-soft);font-weight:700;">此篩選條件下沒有題目 🎉</div>`;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function csvCell(val) {
+      const s = String(val ?? "").replace(/"/g, '""');
+      return `"${s}"`;
+    }
+
+    function downloadCSV() {
+      const stats = getGradingStats();
+      const lines = [];
+      lines.push(["測驗名稱", "技藝競賽動力機械職群筆試"].map(csvCell).join(","));
+      lines.push(["學號", state.studentId, "姓名", state.studentName].map(csvCell).join(","));
+      lines.push(["出題範圍", state.rangeLabel, "測驗用時", formatTime(state.elapsedSeconds)].map(csvCell).join(","));
+      lines.push(["分數", stats.score, "答對題數", `${stats.correct}/${stats.total}`, "交卷時間", state.submittedAt].map(csvCell).join(","));
+      lines.push("");
+      lines.push(["測驗題號", "原題庫題號", "題目內容", "選項(1)", "選項(2)", "選項(3)", "選項(4)", "你的答案", "正確答案", "作答結果", "詳解"].map(csvCell).join(","));
+
+      state.quizQuestions.forEach((q, idx) => {
+        const picked = state.userAnswers[idx];
+        const stemText = stripHtmlToText(q.stem.replace("{{IMG}}", "[圖形]")) + (q.blockImg ? " [附圖]" : "") + (q.code ? " " + q.code.replace(/\n/g, " / ") : "");
+        const optTexts = [0, 1, 2, 3].map((i) => (q.optImgs ? `[選項(${i + 1})圖形]` : stripHtmlToText(q.options[i])));
+        const resLabel = !picked ? "未作答" : picked === q.ans ? "答對" : "答錯";
+        lines.push([
+          idx + 1,
+          q.id,
+          stemText,
+          optTexts[0],
+          optTexts[1],
+          optTexts[2],
+          optTexts[3],
+          picked ? `(${picked})` : "未作答",
+          `(${q.ans})`,
+          resLabel,
+          q.exp
+        ].map(csvCell).join(","));
+      });
+
+      const bom = "\uFEFF";
+      const blob = new Blob([bom + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      const safeId = (state.studentId || "未填學號").replace(/[\\/:*?"<>|]/g, "_");
+      const safeName = (state.studentName || "未填姓名").replace(/[\\/:*?"<>|]/g, "_");
+      a.download = `${safeId}_${safeName}_技藝競賽動力機械職群筆試.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      showToast("✅ 已下載 CSV 成績與詳解檔");
+    }
+
+    async function downloadPDF() {
+      // Ensure we export ALL questions regardless of active filter
+      const prevFilter = state.reviewFilter;
+      if (prevFilter !== "all") {
+        state.reviewFilter = "all";
+        renderResults();
+      }
+
+      const safeId = (state.studentId || "未填學號").replace(/[\\/:*?"<>|]/g, "_");
+      const safeName = (state.studentName || "未填姓名").replace(/[\\/:*?"<>|]/g, "_");
+      const filename = `${safeId}_${safeName}_技藝競賽動力機械職群筆試.pdf`;
+
+      if (typeof window.html2pdf === "function") {
+        showToast("⏳ 正在產生 PDF 檔，請稍候...");
+        const btn = $("downloadPdfBtn");
+        btn.disabled = true;
+        const hideEls = document.querySelectorAll("#pdfExportRoot .no-print");
+        hideEls.forEach((el) => el.classList.add("hidden"));
+        try {
+          await window.html2pdf()
+            .set({
+              margin: [10, 10, 10, 10],
+              filename: filename,
+              image: { type: "jpeg", quality: 0.95 },
+              html2canvas: { scale: 1.8, useCORS: true, logging: false },
+              jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+              pagebreak: { mode: ["avoid-all", "css", "legacy"] }
+            })
+            .from($("pdfExportRoot"))
+            .save();
+          showToast("✅ 已下載 PDF 成績與詳解檔");
+        } catch (err) {
+          showToast("⚠️ 改以瀏覽器列印視窗另存 PDF");
+          window.print();
+        } finally {
+          hideEls.forEach((el) => el.classList.remove("hidden"));
+          btn.disabled = false;
+          if (prevFilter !== "all") {
+            state.reviewFilter = prevFilter;
+            renderResults();
+          }
+        }
+      } else {
+        showToast("📄 正在開啟列印視窗，請選擇「另存為 PDF」");
+        window.print();
+        if (prevFilter !== "all") {
+          state.reviewFilter = prevFilter;
+          renderResults();
+        }
+      }
+    }
+
+    // Bind events
+    function init() {
+      // Restore saved student info if available
+      try {
+        const sid = localStorage.getItem("pm_quiz_student_id");
+        const sname = localStorage.getItem("pm_quiz_student_name");
+        if (sid) $("studentIdInput").value = sid;
+        if (sname) $("studentNameInput").value = sname;
+      } catch (e) {}
+
+      // Font size toggle
+      $("fontToggleBtn").addEventListener("click", () => {
+        state.fontXL = !state.fontXL;
+        document.body.classList.toggle("font-xl", state.fontXL);
+        $("fontToggleBtn").textContent = state.fontXL ? "🔤 恢復標準大字" : "🔤 切換特大字體";
+      });
+
+      // Range buttons
+      const rangeBtns = $("rangeButtons").querySelectorAll("button");
+      rangeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.dataset.range;
+          if (val === "all") {
+            state.selectedRanges = new Set(["all"]);
+          } else {
+            state.selectedRanges.delete("all");
+            if (state.selectedRanges.has(val)) {
+              state.selectedRanges.delete(val);
+            } else {
+              state.selectedRanges.add(val);
+            }
+            if (state.selectedRanges.size === 0 || state.selectedRanges.size === 5) {
+              state.selectedRanges = new Set(["all"]);
+            }
+          }
+          rangeBtns.forEach((b) => {
+            b.classList.toggle("active", state.selectedRanges.has(b.dataset.range));
+          });
+          updateSetupSummary();
+        });
+      });
+
+      // Count buttons
+      const countBtns = $("countButtons").querySelectorAll("button");
+      countBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selectedCount = btn.dataset.count === "all" ? "all" : Number(btn.dataset.count);
+          countBtns.forEach((b) => b.classList.toggle("active", b === btn));
+          updateSetupSummary();
+        });
+      });
+
+      $("startQuizBtn").addEventListener("click", () => startQuiz(null));
+
+      $("prevBtn").addEventListener("click", () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex -= 1;
+          renderCurrentQuestion();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      $("nextBtn").addEventListener("click", () => {
+        if (state.currentIndex < state.quizQuestions.length - 1) {
+          state.currentIndex += 1;
+          renderCurrentQuestion();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      $("submitBtn").addEventListener("click", openSubmitModal);
+      $("modalCancelBtn").addEventListener("click", () => $("confirmModal").classList.add("hidden"));
+      $("modalConfirmBtn").addEventListener("click", submitQuiz);
+
+      $("toggleNavBtn").addEventListener("click", () => $("navPanel").classList.toggle("hidden"));
+      $("closeNavBtn").addEventListener("click", () => $("navPanel").classList.add("hidden"));
+
+      // Review filters
+      $("reviewFilterTabs").querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.reviewFilter = btn.dataset.filter;
+          renderResults();
+        });
+      });
+
+      $("downloadCsvBtn").addEventListener("click", downloadCSV);
+      $("downloadPdfBtn").addEventListener("click", downloadPDF);
+      $("printPdfBtn").addEventListener("click", () => window.print());
+
+      $("retryWrongBtn").addEventListener("click", () => {
+        const wrongQs = state.quizQuestions.filter((q, idx) => state.userAnswers[idx] !== q.ans);
+        if (wrongQs.length > 0) startQuiz(wrongQs);
+      });
+
+      $("backHomeBtn").addEventListener("click", () => {
+        stopTimer();
+        $("resultView").classList.add("hidden");
+        $("quizView").classList.add("hidden");
+        $("homeView").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // Keyboard navigation during quiz
+      document.addEventListener("keydown", (e) => {
+        if ($("quizView").classList.contains("hidden") || !$("confirmModal").classList.contains("hidden")) return;
+        if (e.key === "ArrowLeft" && state.currentIndex > 0) {
+          state.currentIndex -= 1;
+          renderCurrentQuestion();
+        } else if (e.key === "ArrowRight" && state.currentIndex < state.quizQuestions.length - 1) {
+          state.currentIndex += 1;
+          renderCurrentQuestion();
+        } else if (["1", "2", "3", "4"].includes(e.key)) {
+          state.userAnswers[state.currentIndex] = Number(e.key);
+          renderCurrentQuestion();
+        }
+      });
+
+      updateSetupSummary();
+    }
+
+    init();
+  </script>
+</body>
+</html>
