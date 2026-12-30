@@ -824,7 +824,7 @@
     <!-- VIEW 1: HOME / SETUP -->
     <section id="homeView">
       <div class="hero-card">
-        <div class="hero-badge">桃園市 114 學年度國民中學技藝競賽・動力機械職群 250 題庫</div>
+        <div class="hero-badge">桃園市 115 學年度國民中學技藝競賽・動力機械職群 250 題庫</div>
         <h1 class="hero-title">技藝競賽動力機械職群筆試</h1>
         <p class="hero-sub">隨機抽題不重複・保留原始選項順序・完整圖形呈現・自動批改詳解與匯出</p>
       </div>
@@ -837,7 +837,7 @@
         <div class="input-grid">
           <div class="field-group">
             <label for="studentIdInput">學號</label>
-            <input type="text" id="studentIdInput" class="text-input" placeholder="請輸入學號（例如：1140101）" autocomplete="off" />
+            <input type="text" id="studentIdInput" class="text-input" placeholder="請輸入學號（例如：1150101）" autocomplete="off" />
           </div>
           <div class="field-group">
             <label for="studentNameInput">姓名</label>
@@ -1119,8 +1119,8 @@
       state.studentName = $("studentNameInput").value.trim() || "未填姓名";
 
       try {
-        localStorage.setItem("pm_quiz_student_id", $("studentIdInput").value.trim());
-        localStorage.setItem("pm_quiz_student_name", $("studentNameInput").value.trim());
+        localStorage.setItem("pm115_quiz_student_id", $("studentIdInput").value.trim());
+        localStorage.setItem("pm115_quiz_student_name", $("studentNameInput").value.trim());
       } catch (e) {}
 
       if (customQuestions) {
@@ -1468,8 +1468,8 @@
     function init() {
       // Restore saved student info if available
       try {
-        const sid = localStorage.getItem("pm_quiz_student_id");
-        const sname = localStorage.getItem("pm_quiz_student_name");
+        const sid = localStorage.getItem("pm115_quiz_student_id");
+        const sname = localStorage.getItem("pm115_quiz_student_name");
         if (sid) $("studentIdInput").value = sid;
         if (sname) $("studentNameInput").value = sname;
       } catch (e) {}
